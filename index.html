@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Administração de Websites • Gestão de Conteúdo Web II — Tema 05</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+    background:linear-gradient(135deg,#0a0f1e 0%,#1e1b4b 50%,#0c4a6e 100%);
+    min-height:100vh;display:flex;justify-content:center;align-items:center;
+    padding:24px 16px;color:#1e293b;}
+  .container{max-width:920px;width:100%;background:#fff;border-radius:24px;padding:40px;box-shadow:0 20px 60px rgba(0,0,0,.45);}
+  .header{text-align:center;margin-bottom:24px;padding-bottom:20px;border-bottom:3px solid #7c3aed;}
+  .header h1{font-size:1.95rem;color:#0f172a;margin-bottom:8px;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;letter-spacing:-.5px;}
+  .header h1 span{color:#7c3aed;}
+  .header p{color:#64748b;font-size:.94rem;max-width:720px;margin:0 auto;line-height:1.55;}
+  .badge-tema{display:inline-block;background:#7c3aed;color:#fff;padding:4px 16px;border-radius:30px;font-weight:700;font-size:.76rem;margin-top:12px;letter-spacing:.5px;}
+  .badge-tema-dois{display:inline-block;background:#0284c7;color:#fff;padding:3px 14px;border-radius:30px;font-weight:600;font-size:.7rem;margin-top:5px;}
+  .intro-box{background:#f5f3ff;border-left:5px solid #7c3aed;border-radius:12px;padding:18px 20px;margin-bottom:24px;font-size:.92rem;line-height:1.7;color:#334155;}
+  .intro-box strong{color:#6d28d9;}
+  .intro-box .fonte{display:block;margin-top:8px;font-size:.76rem;color:#64748b;font-style:italic;}
+  .menu-list{display:flex;flex-direction:column;gap:14px;}
+  .menu-item{display:block;padding:18px 20px;background:#f8fafc;border-radius:16px;border-left:6px solid #cbd5e1;transition:all .25s ease;text-decoration:none;color:#1e293b;border-top:1px solid #f1f5f9;border-right:1px solid #f1f5f9;border-bottom:1px solid #f1f5f9;}
+  .menu-item:hover{transform:translateX(5px);box-shadow:0 6px 20px rgba(0,0,0,.08);background:#f5f3ff;}
+  .menu-item .linha{display:flex;align-items:center;width:100%;text-decoration:none;color:inherit;}
+  .menu-item .icon{display:flex;align-items:center;justify-content:center;margin-right:16px;flex-shrink:0;width:40px;height:40px;}
+  .menu-item .info{flex:1;min-width:0;}
+  .menu-item .info h3{font-size:1.04rem;font-weight:700;color:#0f172a;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .menu-item .info p{font-size:.85rem;color:#64748b;margin-top:3px;line-height:1.5;}
+  .menu-item .seta{font-size:1.4rem;color:#94a3b8;transition:.25s;flex-shrink:0;font-weight:bold;margin-left:10px;}
+  .menu-item:hover .seta{color:#7c3aed;transform:translateX(4px);}
+  .menu-item.teoria{border-left-color:#7c3aed;}
+  .menu-item.desafio{border-left-color:#ea580c;background:#fffbf7;}
+  .menu-item.guia{border-left-color:#10b981;}
+  .menu-item.desafio:hover{background:#fff7ed;box-shadow:0 6px 22px rgba(234,88,12,.15);}
+  .badge-rotulo{padding:3px 10px;border-radius:20px;font-size:.64rem;font-weight:800;text-transform:uppercase;letter-spacing:.5px;flex-shrink:0;}
+  .badge-guia{background:#dcfce7;color:#15803d;}
+  .badge-atividade{background:#ea580c;color:#fff;padding:4px 12px;border-radius:20px;font-size:.64rem;font-weight:800;text-transform:uppercase;letter-spacing:.5px;margin-left:auto;flex-shrink:0;display:inline-flex;align-items:center;gap:4px;animation:pulse-alerta 2s infinite;}
+  .badge-atividade-roxo{background:#7c3aed;color:#fff;padding:4px 12px;border-radius:20px;font-size:.64rem;font-weight:800;text-transform:uppercase;letter-spacing:.5px;margin-left:auto;flex-shrink:0;display:inline-flex;align-items:center;gap:4px;animation:pulse-alerta 2s infinite;}
+  @keyframes pulse-alerta{0%{opacity:1;transform:scale(1);}50%{opacity:.82;transform:scale(.98);}100%{opacity:1;transform:scale(1);}}
+  .checklist-desafio{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;}
+  .check-pill{font-size:.69rem;background:#fff;color:#7c2d12;padding:2px 8px;border-radius:6px;border:1px solid #fed7aa;font-weight:600;}
+  .blocos{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-top:20px;padding-top:18px;border-top:1px dashed #cbd5e1;}
+  .blocos h4{grid-column:1/-1;font-size:.82rem;color:#6d28d9;text-transform:uppercase;letter-spacing:.5px;font-weight:800;margin-bottom:4px;}
+  .bloco-item{background:#f5f3ff;border:1px solid #ddd6fe;border-radius:8px;padding:7px 10px;font-size:.78rem;color:#5b21b6;font-weight:600;display:flex;align-items:center;gap:6px;}
+  .footer{margin-top:32px;padding-top:24px;border-top:2px solid #f1f5f9;}
+  .footer h4{color:#0f172a;font-size:.94rem;margin-bottom:12px;text-align:center;display:flex;align-items:center;justify-content:center;gap:8px;}
+  .footer-links{display:grid;grid-template-columns:1fr;gap:12px;max-width:520px;margin:0 auto;}
+  .footer-link{display:flex;align-items:center;gap:12px;padding:14px 18px;background:#f8fafc;border-radius:14px;text-decoration:none;color:#1e293b;transition:all .3s;border:1px solid #e2e8f0;font-size:.9rem;}
+  .footer-link:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.08);border-color:#7c3aed;}
+  .footer-link.form{border-left:5px solid #16a34a;}
+  .footer-link.form:hover{border-color:#16a34a;background:#f0fdf4;}
+  .footer .obs{text-align:center;margin-top:16px;font-size:.75rem;color:#64748b;display:flex;align-items:center;justify-content:center;gap:6px;}
+  @media (max-width:650px){
+    .container{padding:22px 16px;}
+    .header h1{font-size:1.4rem;}
+    .menu-item{padding:14px 16px;}
+    .menu-item .info h3{font-size:.94rem;}
+    .badge-atividade,.badge-atividade-roxo{font-size:.56rem;padding:3px 8px;}
+    .footer-links{max-width:100%;}
+  }
+  @media (max-width:420px){
+    .menu-item .info p{font-size:.78rem;}
+    .menu-item .seta{display:none;}
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="header">
+    <h1>
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="23 7 16 12 23 17 23 7"/>
+        <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+      </svg>
+      Produção de Conteúdo <span>Multimídia</span>
+    </h1>
+    <p>Gestão de Conteúdo Web II &bull; Tema 05 — Planejamento, Storytelling, Produção Audiovisual, Acessibilidade e Métricas</p>
+    <span class="badge-tema">Vídeo &bull; Podcasts &bull; Infográficos &bull; Animação</span>
+    <br>
+    <span class="badge-tema-dois">Storytelling &bull; WCAG &bull; Distribuição &bull; Core Web Vitals</span>
+  </header>
+
+  <div class="intro-box">
+    <strong>A produção de conteúdo multimídia integra texto, imagem, áudio e movimento para conectar e engajar pessoas.</strong>
+    Vai muito além de apertar o botão de gravar: envolve planejamento estratégico alinhado a personas, roteirização com arcos dramáticos (storytelling), pós-produção criteriosa, acessibilidade web (diretrizes WCAG para inclusão total), promoção omnicanal e análise rigorosa de métricas de retenção e conversão.
+    <span class="fonte">Base: apostila oficial Proz — Administração de Websites, Tema 05.</span>
+  </div>
+
+  <main class="menu-list">
+    <a href="tema05.html" target="_blank" rel="noopener noreferrer" class="menu-item teoria">
+      <div class="linha">
+        <span class="icon">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+          </svg>
+        </span>
+        <div class="info">
+          <h3>1) Tema 05 — Produção Multimídia (Guia Rápido)</h3>
+          <p>Material didático resumido com <strong>8 abas interativas</strong>: Planejamento, Storytelling, Vídeos, Design, Áudio, Animação, Acessibilidade e Métricas</p>
+        </div>
+        <span class="badge-atividade-roxo">AULA TEÓRICA</span>
+        <span class="seta">&rarr;</span>
+      </div>
+    </a>
+
+    <div class="menu-item desafio">
+      <a href="atividades.html" target="_blank" rel="noopener noreferrer" class="linha">
+        <span class="icon">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+          </svg>
+        </span>
+        <div class="info">
+          <h3>2) Desafio de Fixação: 20 Questões Gamificadas</h3>
+          <p>Múltipla escolha, V/F, associação, caça ao erro, ordenação e classificação — 10 oficiais da apostila + 10 aprofundamentos práticos</p>
+        </div>
+        <span class="badge-atividade">ATIVIDADE PRÁTICA</span>
+        <span class="seta">&rarr;</span>
+      </a>
+      <div class="checklist-desafio">
+        <span class="check-pill">&check; 20 questões</span>
+        <span class="check-pill">&check; Combo de pontos</span>
+        <span class="check-pill">&check; Relatório com respostas dadas</span>
+        <span class="check-pill">&check; Envio no Google Forms</span>
+      </div>
+    </div>
+
+    <a href="lab.html" target="_blank" rel="noopener noreferrer" class="menu-item guia">
+      <div class="linha">
+        <span class="icon">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+          </svg>
+        </span>
+        <div class="info">
+          <h3>3) Laboratórios Práticos — 8 Ferramentas Interativas</h3>
+          <p>Roteiro em 3 atos, checklist de produção de vídeo, validador de contraste WCAG, infográfico interativo, mixer de áudio/ducking, estúdio de animação CSS, auditor de acessibilidade e calculadora de métricas</p>
+        </div>
+        <span class="badge-rotulo badge-guia">APOIO &bull; CÓDIGO</span>
+        <span class="seta">&rarr;</span>
+      </div>
+    </a>
+  </main>
+
+  <div class="blocos">
+    <h4>🎯 Pilares do Tema 05 (conforme apostila)</h4>
+    <div class="bloco-item">🎯 Planejamento e Estratégia</div>
+    <div class="bloco-item">📖 Storytelling e Roteirização</div>
+    <div class="bloco-item">🎥 Produção de Vídeos (Pré/Prod/Pós)</div>
+    <div class="bloco-item">🎨 Design Gráfico e Infográficos</div>
+    <div class="bloco-item">🎙️ Áudio, Voz e Podcasts</div>
+    <div class="bloco-item">✨ Animações e Vídeos Explicativos</div>
+    <div class="bloco-item">♿ Acessibilidade e WCAG</div>
+    <div class="bloco-item">📈 Métricas, Distribuição e Tendências</div>
+  </div>
+
+  <footer class="footer">
+    <h4>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+        <path d="M15 2H9a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1Z"/>
+        <path d="m9 14 2 2 4-4"/>
+      </svg>
+      Formulário Oficial de Entrega
+    </h4>
+    <div class="footer-links">
+      <a href="https://forms.gle/zbUB57A4FteUDsKSA" target="_blank" rel="noopener noreferrer" class="footer-link form">
+        <span style="font-size:1.4rem;">📄</span>
+        <div style="text-align:left;">
+          <strong>Envio do Relatório — Tema 05</strong><br>
+          <small style="color:#64748b;font-size:.74rem;">Resumo do quiz gamificado + evidência dos laboratórios</small>
+        </div>
+        <span style="color:#16a34a;font-weight:bold;font-size:1.2rem;margin-left:auto;">&rarr;</span>
+      </a>
+    </div>
+    <div class="obs">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/>
+        <path d="M9 18h6"/><path d="M10 22h4"/>
+      </svg>
+      Clique nos itens para abrir os arquivos em novas abas
+    </div>
+  </footer>
+</div>
+</body>
+</html>

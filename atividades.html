@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎮 Desafio Tema 05 • 20 Questões Gamificadas</title>
+<style>
+:root{
+  --bg:#080d1a; --surface:#121a2d; --surface-card:#18243c; --surface-hover:#223252;
+  --primary:#c084fc; --primary-dark:#7c3aed; --accent:#f59e0b; --accent-orange:#ea580c;
+  --purple:#8b5cf6; --pink:#ec4899; --ok:#10b981; --ok-bg:#064e3b; --ok-text:#ecfdf5;
+  --no:#ef4444; --no-bg:#450a0a; --no-text:#fef2f2;
+  --warn:#f59e0b; --warn-bg:#451a03; --warn-text:#fef3c7;
+  --text:#f8fafc; --text-muted:#cbd5e1; --border:#2a3854; --border-focus:#c084fc;
+  --radius:16px; --trans:all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+  background:radial-gradient(circle at 10% 10%,#2e1065 0%,var(--bg) 65%);
+  color:var(--text);min-height:100vh;padding:20px 14px 80px;line-height:1.6;}
+.container{max-width:960px;margin:0 auto;}
+.hud-header{background:#0f172a;border:2px solid var(--border);border-radius:var(--radius);
+  padding:20px 24px;margin-bottom:20px;box-shadow:0 10px 30px rgba(0,0,0,0.5);
+  position:sticky;top:10px;z-index:100;}
+.hud-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+.hud-title h1{font-size:1.35rem;font-weight:900;color:#fff;display:flex;align-items:center;gap:8px;}
+.hud-title h1 span{color:var(--primary);}
+.hud-title p{font-size:0.84rem;color:var(--text-muted);}
+.stats-bar{display:flex;gap:10px;align-items:center;}
+.stat-chip{background:#1e293b;border:1px solid var(--border);padding:6px 14px;border-radius:30px;font-size:0.82rem;font-weight:800;}
+.stat-chip.score{color:#fbbf24;border-color:rgba(251,191,36,0.5);}
+.stat-chip.streak{color:#f472b6;border-color:rgba(244,114,182,0.5);}
+.hud-progress{margin-top:14px;}
+.progress-meta{display:flex;justify-content:space-between;font-size:0.78rem;font-weight:700;color:var(--text-muted);margin-bottom:6px;}
+.progress-track{height:10px;background:#090e17;border-radius:20px;overflow:hidden;border:1px solid var(--border);}
+.progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--primary-dark),var(--primary),var(--pink));transition:width 0.3s ease;}
+.nav-dots{display:flex;gap:6px;overflow-x:auto;padding:8px 2px 14px;margin-bottom:18px;scrollbar-width:thin;}
+.nav-dot{width:30px;height:30px;border-radius:50%;background:#1e293b;border:2px solid var(--border);color:#cbd5e1;font-size:0.72rem;font-weight:800;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:var(--trans);}
+.nav-dot:hover{border-color:var(--primary);color:#fff;}
+.nav-dot.active{background:var(--primary-dark);color:#fff;border-color:var(--primary);box-shadow:0 0 12px rgba(192,132,252,0.6);}
+.nav-dot.done-ok{background:var(--ok-bg);border-color:var(--ok);color:#a7f3d0;}
+.nav-dot.done-no{background:var(--no-bg);border-color:var(--no);color:#fca5a5;}
+.question-card{background:var(--surface);border:2px solid var(--border);border-radius:var(--radius);padding:28px;box-shadow:0 10px 30px rgba(0,0,0,0.4);display:none;}
+.question-card.active{display:block;animation:fadeIn 0.25s ease-out;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+.q-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(168,85,247,0.15);border:1px solid var(--primary);color:#d8b4fe;font-size:0.76rem;font-weight:800;text-transform:uppercase;letter-spacing:0.5px;padding:5px 14px;border-radius:20px;margin-bottom:14px;}
+.q-statement{font-size:1.12rem;font-weight:700;color:#fff;line-height:1.6;margin-bottom:12px;}
+.q-subtext{font-size:0.9rem;color:var(--text-muted);margin-bottom:16px;background:rgba(255,255,255,0.03);padding:8px 12px;border-radius:8px;border-left:3px solid var(--accent);}
+code{background:#090e17;color:#38bdf8;padding:3px 8px;border-radius:6px;font-family:'Courier New',monospace;font-weight:700;font-size:0.9em;border:1px solid #1e293b;}
+.options-grid{display:flex;flex-direction:column;gap:10px;margin:16px 0;}
+.opt-btn{background:var(--surface-card);border:2px solid var(--border);color:var(--text);border-radius:10px;padding:14px 18px;font-size:0.95rem;text-align:left;cursor:pointer;transition:var(--trans);display:flex;align-items:center;gap:12px;font-family:inherit;}
+.opt-btn:hover:not(:disabled){background:var(--surface-hover);border-color:var(--primary);transform:translateX(4px);}
+.opt-btn.selected-multi{border-color:var(--primary);background:rgba(168,85,247,0.18);box-shadow:0 0 10px rgba(168,85,247,0.25);}
+.opt-btn.correct{background:var(--ok-bg)!important;border-color:var(--ok)!important;color:var(--ok-text)!important;}
+.opt-btn.wrong{background:var(--no-bg)!important;border-color:var(--no)!important;color:var(--no-text)!important;}
+.opt-btn.missed{border-color:#f59e0b!important;border-style:dashed!important;background:rgba(245,158,11,0.12)!important;}
+.opt-btn:disabled{cursor:default;}
+.input-answer-box{display:flex;gap:10px;margin:16px 0;flex-wrap:wrap;}
+.custom-input{flex:1;min-width:220px;padding:13px 16px;background:#090e17;border:2px solid var(--border);border-radius:8px;color:#fff;font-family:inherit;font-size:1rem;outline:none;transition:var(--trans);}
+.custom-input::placeholder{color:#64748b;}
+.custom-input:focus{border-color:var(--border-focus);box-shadow:0 0 10px rgba(168,85,247,0.3);}
+.custom-input:disabled{background:#0d1524!important;color:#fff!important;opacity:1!important;border-color:#475569!important;}
+.input-hint{font-size:0.78rem;color:var(--text-muted);margin-top:6px;display:block;}
+.sortable-list{display:flex;flex-direction:column;gap:8px;margin:16px 0;}
+.sort-item{background:var(--surface-card);border:1px solid var(--border);padding:12px 16px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;font-size:0.92rem;font-weight:700;color:#fff;gap:10px;}
+.sort-item.correct-pos{border-color:var(--ok);background:rgba(16,185,129,0.12);}
+.sort-item.wrong-pos{border-color:var(--no);background:rgba(239,68,68,0.12);}
+.sort-actions{display:flex;gap:6px;}
+.btn-sort{background:#0f172a;border:1px solid var(--border);color:#f8fafc;width:32px;height:32px;border-radius:6px;cursor:pointer;font-size:0.85rem;font-weight:bold;}
+.btn-sort:hover:not(:disabled){color:var(--primary);border-color:var(--primary);}
+.btn-sort:disabled{opacity:0.4;cursor:not-allowed;}
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0;}
+.match-col{display:flex;flex-direction:column;gap:8px;}
+.match-btn{background:var(--surface-card);border:2px solid var(--border);color:var(--text);padding:12px 14px;border-radius:8px;font-size:0.88rem;font-weight:600;cursor:pointer;text-align:left;transition:var(--trans);font-family:inherit;min-height:52px;}
+.match-btn.selected{border-color:var(--accent);background:rgba(245,158,11,0.2);}
+.match-btn.matched{border-color:var(--ok);background:var(--ok-bg);color:var(--ok-text);cursor:default;pointer-events:none;}
+.match-btn.wrong-flash{border-color:var(--no)!important;background:var(--no-bg)!important;color:var(--no-text)!important;animation:shake 0.4s ease;}
+@keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-4px);}75%{transform:translateX(4px);}}
+.match-status{font-size:0.8rem;color:var(--text-muted);margin:8px 0;font-weight:700;}
+.match-status .contador-txt{color:var(--primary);}
+.buckets-container{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0;}
+.bucket{background:#0b1120;border:2px dashed #475569;border-radius:10px;padding:16px;min-height:130px;cursor:pointer;}
+.bucket:hover{border-color:var(--primary);background:#0f182c;}
+.bucket.travado{pointer-events:none;opacity:.85;}
+.bucket-title{font-size:0.84rem;font-weight:800;color:var(--primary);margin-bottom:10px;text-transform:uppercase;}
+.bucket-items{display:flex;flex-direction:column;gap:8px;min-height:50px;}
+.bucket-pool{background:#090e17;border:1px solid var(--border);padding:14px;border-radius:8px;margin-bottom:12px;display:flex;gap:8px;flex-wrap:wrap;}
+.chip-item{background:#1e293b;border:1px solid #334155;color:#f8fafc;padding:7px 14px;border-radius:20px;font-size:0.84rem;font-weight:700;cursor:pointer;transition:var(--trans);}
+.chip-item.active-chip{border-color:var(--accent);background:var(--accent-orange);color:#fff;box-shadow:0 0 10px rgba(234,88,12,0.4);}
+.chip-item.travado{pointer-events:none;opacity:.85;}
+.chip-item.chip-ok{border-color:var(--ok);background:rgba(16,185,129,0.15);}
+.code-error-box{background:#060911;border:2px solid var(--border);border-radius:10px;padding:10px 0;margin:14px 0;font-family:'Courier New',monospace;font-size:0.88rem;}
+.code-line{padding:8px 18px;cursor:pointer;display:flex;gap:14px;transition:var(--trans);color:#f8fafc;align-items:flex-start;}
+.code-line:hover{background:#162032;}
+.code-line.selected-ok{background:var(--ok-bg);border-left:5px solid var(--ok);color:var(--ok-text);}
+.code-line.selected-no{background:var(--no-bg);border-left:5px solid var(--no);color:var(--no-text);}
+.code-line.complemento{opacity:.7;font-style:italic;}
+.line-no{color:#64748b;user-select:none;width:20px;text-align:right;flex-shrink:0;}
+.hotspot-grid{background:#070c18;border:2px solid var(--border);border-radius:12px;padding:20px;margin:16px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;}
+.hot-card{background:#111827;border:2px solid #1f2937;border-radius:10px;padding:14px 10px;text-align:center;cursor:pointer;transition:var(--trans);}
+.hot-card:hover{border-color:var(--primary);transform:translateY(-2px);}
+.hot-card.picked{border-color:#facc15;box-shadow:0 0 14px rgba(250,204,21,0.6);}
+.hot-card.picked.ok{border-color:var(--ok);box-shadow:0 0 14px rgba(16,185,129,0.6);}
+.hot-card.picked.no{border-color:var(--no);box-shadow:0 0 14px rgba(239,68,68,0.6);}
+.hot-card .emoji{font-size:1.7rem;display:block;margin-bottom:4px;}
+.hot-card .titulo{font-size:0.82rem;font-weight:800;color:#fff;display:block;}
+.feedback-box{display:none;border-radius:10px;padding:16px 20px;margin-top:18px;font-size:0.92rem;line-height:1.6;}
+.feedback-box.show{display:block;animation:fadeIn 0.2s ease-out;}
+.feedback-box.ok{background:var(--ok-bg);border-left:5px solid var(--ok);color:var(--ok-text);}
+.feedback-box.no{background:var(--no-bg);border-left:5px solid var(--no);color:var(--no-text);}
+.q-footer{display:flex;justify-content:space-between;align-items:center;margin-top:24px;padding-top:18px;border-top:1px solid var(--border);gap:10px;flex-wrap:wrap;}
+.btn-action{background:linear-gradient(135deg,var(--primary-dark),#2563eb);color:#fff;border:none;padding:12px 26px;border-radius:30px;font-size:0.9rem;font-weight:800;cursor:pointer;transition:var(--trans);display:inline-flex;align-items:center;gap:6px;font-family:inherit;}
+.btn-action:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 6px 18px rgba(124,58,237,0.5);}
+.btn-action:disabled{opacity:0.45;cursor:not-allowed;}
+.btn-sec{background:#1e293b;border:1px solid var(--border);color:#cbd5e1;}
+.btn-sec:hover{color:#fff;border-color:var(--primary);}
+.gap-select{background:#0d1524;color:#38bdf8;border:2px solid #38bdf8;padding:5px 10px;border-radius:6px;font-family:monospace;font-weight:bold;font-size:0.95rem;}
+.report-card{display:none;background:var(--surface);border:2px solid var(--primary-dark);border-radius:var(--radius);padding:34px 28px;text-align:center;}
+.report-card.show{display:block;animation:fadeIn 0.3s ease;}
+.report-score{font-size:3.5rem;font-weight:900;color:var(--primary);margin:10px 0;}
+.report-breakdown{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0;}
+.report-breakdown-card{background:#0d1524;border:1px solid var(--border);border-radius:10px;padding:12px 8px;}
+.report-breakdown-card .valor{font-size:1.5rem;font-weight:900;margin-bottom:2px;}
+.report-breakdown-card .label{font-size:0.72rem;color:var(--text-muted);text-transform:uppercase;font-weight:700;letter-spacing:0.5px;}
+.valor.ok-color{color:var(--ok);}
+.valor.no-color{color:var(--no);}
+.valor.warn-color{color:var(--warn);}
+.report-textarea{width:100%;height:320px;background:#070c16;border:1px solid var(--border);border-radius:8px;padding:12px;color:#e2e8f0;font-family:monospace;font-size:0.8rem;margin:16px 0;resize:vertical;}
+.form-link{display:inline-flex;align-items:center;gap:8px;background:#0d1e1b;border:1px solid var(--ok);color:#d1fae5;padding:10px 18px;border-radius:10px;text-decoration:none;font-size:0.88rem;font-weight:700;transition:var(--trans);margin-top:8px;}
+.form-link:hover{background:#064e3b;color:#fff;}
+@media (max-width:768px){
+  .match-grid,.buckets-container,.report-breakdown{grid-template-columns:1fr;}
+  .hud-top{flex-direction:column;align-items:flex-start;}
+  .question-card{padding:20px 14px;}
+  .hotspot-grid{grid-template-columns:repeat(2,1fr);}
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="hud-header">
+    <div class="hud-top">
+      <div class="hud-title">
+        <h1>🎮 Desafio <span>Tema 05</span></h1>
+        <p>Produção de Conteúdo Multimídia • 20 questões gamificadas</p>
+      </div>
+      <div class="stats-bar">
+        <div class="stat-chip score">⚡ <span id="val-score">0</span> pts</div>
+        <div class="stat-chip streak">🔥 Combo <span id="val-streak">0</span>x</div>
+      </div>
+    </div>
+    <div class="hud-progress">
+      <div class="progress-meta">
+        <span>Progresso Geral</span>
+        <span id="txt-prog">Questão 1 de 20</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="bar-prog"></div></div>
+    </div>
+  </header>
+
+  <nav class="nav-dots" id="dots-container" aria-label="Navegador de Questões"></nav>
+
+  <main id="questions-viewport"></main>
+
+  <section class="report-card" id="final-report">
+    <h2>🏆 Desafio Concluído!</h2>
+    <p style="color:var(--text-muted); margin-top:4px;">Confira seu desempenho nas 20 questões do Tema 05</p>
+    <div class="report-score" id="final-score-txt">0 / 20</div>
+    <div class="report-breakdown">
+      <div class="report-breakdown-card">
+        <div class="valor ok-color" id="rep-ok">0</div>
+        <div class="label">✅ Acertos</div>
+      </div>
+      <div class="report-breakdown-card">
+        <div class="valor no-color" id="rep-no">0</div>
+        <div class="label">❌ Erros</div>
+      </div>
+      <div class="report-breakdown-card">
+        <div class="valor warn-color" id="rep-branco">0</div>
+        <div class="label">⏸️ Em Branco</div>
+      </div>
+    </div>
+    <p id="final-feedback-badge" style="font-size:1.15rem; font-weight:800; margin-bottom:14px;"></p>
+    <textarea class="report-textarea" id="report-copy-box" readonly></textarea>
+    <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+      <button type="button" class="btn-action" id="btn-copy-rep">📋 Copiar Resumo</button>
+      <button type="button" class="btn-action btn-sec" onclick="location.reload()">🔄 Reiniciar Desafio</button>
+    </div>
+    <div style="margin-top:16px;">
+      <a class="form-link" href="https://forms.gle/zbUB57A4FteUDsKSA" target="_blank" rel="noopener">
+        📝 Enviar relatório no Google Forms
+      </a>
+    </div>
+  </section>
+</div>
+
+<script>
+var DATABASE = [
+  { id:1, type:"choice", badge:"1. Múltipla Escolha • Planejamento (Oficial Q1)",
+    title:"Qual é a importância do planejamento estratégico na produção de conteúdo multimídia?",
+    options:[
+      { t:"Garante que materiais visuais e auditivos atinjam os objetivos de comunicação, atendam às preferências do público e maximizem o retorno sobre o investimento.", ok:true },
+      { t:"Serve apenas para escolher qual câmera comprar.", ok:false },
+      { t:"Elimina a necessidade de editar o material gravado.", ok:false },
+      { t:"Garante que os vídeos tenham mais de 60 minutos de duração.", ok:false }
+    ],
+    exp:"A apostila afirma que o planejamento define metas, identifica personas, seleciona formatos adequados e estabelece cronogramas para gerar impacto real."
+  },
+  { id:2, type:"tf", badge:"2. V/F • Storytelling (Oficial Q2)",
+    title:"O storytelling melhora a eficácia do conteúdo multimídia porque cria narrativas envolventes que conectam emocionalmente e mantêm o público engajado.",
+    ok:true,
+    exp:"Verdadeiro. O storytelling cria conexão emocional que torna a mensagem memorável, indo além da transmissão fria de dados."
+  },
+  { id:3, type:"sort", badge:"3. Ordenação • Produção de Vídeos (Oficial Q3)",
+    title:"Ordene as 5 etapas essenciais na produção de vídeos de alta qualidade, da concepção à entrega:",
+    items:[
+      "Planejamento, roteiro e definição de locação e elenco (Pré-Produção)",
+      "Gravação de cenas com áudio de qualidade e enquadramento adequado",
+      "Seleção e organização do material gravado com edição de clipes e transições",
+      "Correção de cores, mixagem de som e finalização do vídeo",
+      "Otimização de metadados e descrições para distribuição nas plataformas"
+    ],
+    correctOrder:[0,1,2,3,4],
+    exp:"A apostila organiza a produção em Pré-Produção, Produção (gravação e áudio), Edição, Pós-Produção (cor e som) e Distribuição com metadados."
+  },
+  { id:4, type:"choice", badge:"4. Múltipla Escolha • Infográficos (Oficial Q4)",
+    title:"Qual é a função primordial dos infográficos na apresentação de informações complexas?",
+    options:[
+      { t:"Apresentar informações de maneira visualmente clara, concisa e atraente, transformando dados densos em gráficos e ilustrações fáceis de entender.", ok:true },
+      { t:"Substituir todo o texto de um site para dispensar HTML.", ok:false },
+      { t:"Servir apenas como elemento decorativo sem vínculo com dados reais.", ok:false },
+      { t:"Aumentar o tempo de carregamento propositalmente.", ok:false }
+    ],
+    exp:"Infográficos combinam texto conciso, ícones e gráficos para facilitar a compreensão imediata de dados complexos."
+  },
+  { id:5, type:"multi", badge:"5. Múltiplas Respostas • Podcasts (Oficial Q5)",
+    title:"Quais elementos considerar ao produzir áudio para podcasts? (Selecione todos)",
+    options:[
+      { t:"Equipamentos de captura de qualidade e técnica de dicção/postura", ok:true },
+      { t:"Roteiro estruturado com pontos-chave e perguntas", ok:true },
+      { t:"Edição para remover ruídos e ajustar níveis de volume", ok:true },
+      { t:"Trilha e efeitos sonoros que criem atmosfera sem abafar a voz", ok:true },
+      { t:"Gravar em ambiente com bastante eco para parecer estádio", ok:false }
+    ],
+    exp:"A apostila detalha: microfonação correta, postura de voz, edição de ruídos, roteiro guia e uso equilibrado de trilha."
+  },
+  { id:6, type:"tf", badge:"6. V/F • Animações (Oficial Q6)",
+    title:"As animações e vídeos explicativos ajudam a simplificar conceitos complexos porque permitem visualizar processos abstratos que seriam difíceis de filmar na realidade.",
+    ok:true,
+    exp:"Verdadeiro. Animações 2D/3D e motion graphics transformam ideias intangíveis em metáforas visuais diretas."
+  },
+  { id:7, type:"choice", badge:"7. Múltipla Escolha • Acessibilidade (Oficial Q7)",
+    title:"Por que a acessibilidade e o design inclusivo são fundamentais no conteúdo multimídia?",
+    options:[
+      { t:"Garantem que o conteúdo alcance e beneficie todas as pessoas, incluindo deficiências visuais e auditivas, cumprindo obrigações éticas, legais e ampliando o público.", ok:true },
+      { t:"Porque diminuem a quantidade de cores nos monitores.", ok:false },
+      { t:"São exigidos apenas para sites governamentais.", ok:false },
+      { t:"Servem apenas para aumentar o contraste de sites em preto e branco.", ok:false }
+    ],
+    exp:"Acessibilidade garante inclusão universal (WCAG), cumpre legislações como a LBI e melhora a indexação pelos buscadores."
+  },
+  { id:8, type:"multi", badge:"8. Múltiplas Respostas • Distribuição (Oficial Q8)",
+    title:"Quais estratégias são destacadas para promoção e distribuição eficaz em mídias sociais? (Selecione todas)",
+    options:[
+      { t:"Segmentação clara de público e adaptação das táticas aos interesses", ok:true },
+      { t:"Calendário editorial organizando frequência e timing das postagens", ok:true },
+      { t:"Interação ativa com a audiência via perguntas, enquetes e respostas", ok:true },
+      { t:"Otimização para SEO do conteúdo com metadados e tags", ok:true },
+      { t:"Publicar o mesmo vídeo horizontal sem legenda em todas as redes sem distinção", ok:false }
+    ],
+    exp:"A apostila lista: segmentação, calendário editorial, SEO de metadados, interação com o público e adaptação ao formato de cada canal."
+  },
+  { id:9, type:"match", badge:"9. Associação • Métricas (Oficial Q9)",
+    title:"Associe cada métrica de desempenho multimídia ao seu indicador:",
+    pairs:[
+      { left:"Visualizações (Views)", right:"Volume total de reproduções alcançado" },
+      { left:"Compartilhamentos", right:"Grau de recomendação e viralidade orgânica" },
+      { left:"Taxa de Cliques (CTR)", right:"Proporção de pessoas que clicaram na miniatura ou link" },
+      { left:"Taxa de Conversão", right:"Visitantes que completaram uma ação desejada" }
+    ],
+    exp:"Métricas de vaidade medem alcance; métricas de engajamento e conversão medem o resultado real de negócio."
+  },
+  { id:10, type:"choice", badge:"10. Múltipla Escolha • Tendências (Oficial Q10)",
+    title:"Como tendências como Realidade Virtual, Realidade Aumentada e Inteligência Artificial impactam a produção multimídia?",
+    options:[
+      { t:"Permitem criar experiências imersivas e hiperpersonalizadas, exigindo flexibilidade estratégica e experimentação criativa.", ok:true },
+      { t:"Tornam desnecessário qualquer trabalho humano de roteiro.", ok:false },
+      { t:"Impedem a publicação em smartphones comuns.", ok:false },
+      { t:"Substituem totalmente o áudio e a escrita em websites.", ok:false }
+    ],
+    exp:"A adoção de novas tecnologias exige aprendizado contínuo para criar formatos interativos inovadores sem perder a estratégia."
+  },
+  { id:11, type:"typed", badge:"11. Resposta Digitada • Sigla WCAG",
+    title:"Qual é a sigla das diretrizes internacionais de acessibilidade na web citadas na apostila?",
+    sub:"Digite apenas a sigla de 4 letras:",
+    answer:"wcag",
+    exato:true,
+    exp:"WCAG (Web Content Accessibility Guidelines) são os padrões internacionais que orientam contraste, legendas e compatibilidade com leitores de tela."
+  },
+  { id:12, type:"number", badge:"12. Resposta Numérica • Estrutura de Atos",
+    title:"Em quantos atos tradicionais se divide a estrutura clássica de roteiro (Introdução, Desenvolvimento e Conclusão)?",
+    sub:"Informe apenas o número (aceita por extenso):",
+    answer:3,
+    aceitaPorExtenso:["tres","três","3","3.0","3,0"],
+    exp:"A estrutura clássica de roteirização divide a narrativa em 3 atos: Introdução, Desenvolvimento e Conclusão."
+  },
+  { id:13, type:"buckets", badge:"13. Classificação • Etapas do Vídeo",
+    title:"Classifique cada atividade entre PRÉ-PRODUÇÃO ou PÓS-PRODUÇÃO:",
+    buckets:["Pré-Produção","Pós-Produção"],
+    items:[
+      { text:"Escrita de roteiro e desenho de storyboard", b:0 },
+      { text:"Seleção de locações, figurino e cenografia", b:0 },
+      { text:"Correção de cores e gradação visual", b:1 },
+      { text:"Mixagem de som, trilha sonora e exportação de formatos", b:1 }
+    ],
+    exp:"Roteiro, storyboard e locação ocorrem antes da gravação. Correção de cores, mixagem e exportação ocorrem após as filmagens."
+  },
+  { id:14, type:"hotspot", badge:"14. Hotspot • Storytelling",
+    title:"Clique no elemento que representa a FORÇA OPOSITORA que gera o conflito na narrativa:",
+    target:"antagonista",
+    cards:[
+      { key:"protagonista", emoji:"🦸", title:"Protagonista" },
+      { key:"antagonista", emoji:"🦹", title:"Antagonista" },
+      { key:"cenario", emoji:"🏙️", title:"Cenário" },
+      { key:"climax", emoji:"⚡", title:"Clímax" }
+    ],
+    exp:"O antagonista (ou obstáculo) gera o conflito necessário para engajar a audiência até a resolução apresentada pelo produto."
+  },
+  { id:15, type:"errorcode", badge:"15. Caça ao Erro • Acessibilidade",
+    title:"Clique na linha que comete GRAVE ERRO de acessibilidade multimídia:",
+    lines:[
+      "Inserir legendas sincronizadas para pessoas com deficiência auditiva.",
+      "Disponibilizar transcrição textual completa para episódios de podcast.",
+      "Veicular vídeos informativos exclusivamente com áudio, sem legenda ou texto de apoio.",
+      "Garantir contraste mínimo de 4.5:1 entre as legendas e o fundo."
+    ],
+    errLine:2,
+    exp:"Publicar vídeo puramente em áudio sem legendas exclui pessoas com deficiência auditiva e usuários que assistem sem som."
+  },
+  { id:16, type:"gap", badge:"16. Completar Lacuna • Design Gráfico",
+    title:"Complete o princípio do design gráfico:",
+    snippet:'O <b>_____1_____</b> visual em um layout garante que elementos importantes se destaquem dos secundários, direcionando o olhar do usuário.',
+    options:["contraste","tamanho único","texto centralizado","ruído"],
+    correct:"contraste",
+    exp:"O contraste de cor, escala ou peso visual guia a hierarquia de leitura e torna o layout dinâmico."
+  },
+  { id:17, type:"match", badge:"17. Associação • Elementos do Storytelling",
+    title:"Associe cada elemento do storytelling à sua função:",
+    pairs:[
+      { left:"Protagonista", right:"Personagem central com quem o público se identifica" },
+      { left:"Conflito", right:"Desafio que cria tensão e mantém a atenção" },
+      { left:"Arco Narrativo", right:"Evolução da história da introdução à conclusão" },
+      { left:"Resolução", right:"Encerramento satisfatório que entrega a mensagem" }
+    ],
+    exp:"Esses elementos se combinam formando o arco narrativo que prende a atenção da introdução até a resolução."
+  },
+  { id:18, type:"buckets", badge:"18. Classificação • Formatos",
+    title:"Classifique cada formato entre ÁUDIO ou VISUAL ESTÁTICO:",
+    buckets:["Áudio","Visual Estático"],
+    items:[
+      { text:"Episódio de podcast de entrevistas", b:0 },
+      { text:"Trilha musical com narração e efeitos", b:0 },
+      { text:"Infográfico em imagem PNG de alta resolução", b:1 },
+      { text:"Banner publicitário para display em rede social", b:1 }
+    ],
+    exp:"Podcasts e trilhas são mídias auditivas. Infográficos e banners são peças visuais estáticas que dependem de diagramação."
+  },
+  { id:19, type:"errorcode", badge:"19. Caça ao Erro • Edição de Áudio",
+    title:"Clique na linha com prática INCORRETA de gravação e edição de áudio:",
+    lines:[
+      "Utilizar filtro antipop para atenuar plosivas nas letras P e B.",
+      "Gravar com ganho no limite máximo para distorcer a voz, corrigindo o ruído depois.",
+      "Ajustar postura e distância constante do locutor em relação ao microfone.",
+      "Aplicar equalização e compressão para nivelar volumes de participantes."
+    ],
+    errLine:1,
+    exp:"Áudio distorcido por ganho estourado (clipping digital) é irrecuperável na pós-produção. Deve-se gravar com margem de -12dB a -6dB."
+  },
+  { id:20, type:"choice", badge:"20. Múltipla Escolha • Desafio Oficial",
+    title:"Ao criar uma campanha multimídia para um novo produto, qual deve ser o primeiro passo prático?",
+    options:[
+      { t:"Definir metas claras, mapear personas e planejar a jornada do cliente antes de escolher formatos e produzir conteúdos.", ok:true },
+      { t:"Comprar equipamentos caros de 4K antes de ter um produto.", ok:false },
+      { t:"Publicar anúncios patrocinados sem landing page pronta.", ok:false },
+      { t:"Criar memes aleatórios sem conexão com a marca.", ok:false }
+    ],
+    exp:"O desafio da apostila inicia pelo planejamento: metas, personas, canais e formatos alinhados."
+  }
+];
+
+var curQ = 0, score = 0, streak = 0;
+var userAnswers = {};
+var multiState = {}, matchState = {}, bucketState = {};
+
+function initApp() { renderNavDots(); renderAllQuestions(); showQuestion(0); updateHUD(); }
+
+function updateHUD() {
+  document.getElementById('val-score').textContent = score;
+  document.getElementById('val-streak').textContent = streak;
+  var respondidas = Object.keys(userAnswers).length;
+  document.getElementById('txt-prog').textContent = 'Questão ' + (curQ + 1) + ' de ' + DATABASE.length + ' (' + respondidas + ' respondidas)';
+  document.getElementById('bar-prog').style.width = ((respondidas / DATABASE.length) * 100) + '%';
+}
+
+function renderNavDots() {
+  var container = document.getElementById('dots-container');
+  container.innerHTML = '';
+  DATABASE.forEach(function(q, idx){
+    var dot = document.createElement('button');
+    dot.className = 'nav-dot';
+    dot.id = 'dot-' + idx;
+    dot.textContent = idx + 1;
+    dot.onclick = function(){ showQuestion(idx); };
+    container.appendChild(dot);
+  });
+}
+
+function showQuestion(idx) {
+  if(idx < 0 || idx >= DATABASE.length) return;
+  curQ = idx;
+  document.querySelectorAll('.question-card').forEach(function(c){ c.classList.remove('active'); });
+  var target = document.getElementById('q-card-' + idx);
+  if(target) target.classList.add('active');
+  document.querySelectorAll('.nav-dot').forEach(function(d){ d.classList.remove('active'); });
+  var dot = document.getElementById('dot-' + idx);
+  if(dot){ dot.classList.add('active'); dot.scrollIntoView({ behavior:'smooth', inline:'center', block:'nearest' }); }
+  updateHUD();
+}
+
+function normalizarNumero(raw) {
+  if (!raw) return NaN;
+  return parseFloat(raw.replace(",", ".").trim());
+}
+
+function renderAllQuestions() {
+  var viewport = document.getElementById('questions-viewport');
+  viewport.innerHTML = '';
+  DATABASE.forEach(function(q, idx){
+    var card = document.createElement('section');
+    card.className = 'question-card';
+    card.id = 'q-card-' + idx;
+    var bodyHTML = '';
+
+    if(q.type === 'choice'){
+      bodyHTML = '<div class="options-grid">' + q.options.map(function(opt, oIdx){
+        return '<button type="button" class="opt-btn" onclick="checkChoice(' + idx + ',' + oIdx + ')">' +
+               '<strong style="color:var(--primary);font-size:1.05rem;">' + ['A','B','C','D'][oIdx] + '</strong>' +
+               '<span>' + escapeHTML(opt.t) + '</span></button>';
+      }).join('') + '</div>';
+    } else if(q.type === 'tf'){
+      bodyHTML = '<div class="options-grid">' +
+        '<button type="button" class="opt-btn" onclick="checkTF(' + idx + ', true)"><strong style="color:var(--ok);font-size:1.2rem;">V</strong> <span>Verdadeiro</span></button>' +
+        '<button type="button" class="opt-btn" onclick="checkTF(' + idx + ', false)"><strong style="color:var(--no);font-size:1.2rem;">F</strong> <span>Falso</span></button>' +
+        '</div>';
+    } else if(q.type === 'multi'){
+      bodyHTML = '<div class="options-grid" id="multi-opts-' + idx + '">' +
+        q.options.map(function(opt, oIdx){
+          return '<button type="button" class="opt-btn" onclick="toggleMulti(' + idx + ',' + oIdx + ')">' +
+                 '<span class="chk-box" style="font-size:1.1rem;color:var(--primary);">⬜</span>' +
+                 '<span>' + escapeHTML(opt.t) + '</span></button>';
+        }).join('') +
+        '</div><button type="button" class="btn-action" id="btn-multi-' + idx + '" style="margin-top:12px;" onclick="checkMulti(' + idx + ')">Confirmar Seleção</button>';
+    } else if(q.type === 'typed' || q.type === 'number'){
+      var hint = q.type === 'number' ? 'Aceita o número ou a palavra por extenso.' : '';
+      bodyHTML = '<div class="input-answer-box">' +
+        '<input type="text" class="custom-input" id="input-' + idx + '" ' +
+        'placeholder="' + (q.type === 'number' ? 'Ex: 3' : 'Digite a resposta...') + '" ' +
+        'autocomplete="off" onkeydown="if(event.key===\'Enter\') checkInput(' + idx + ')">' +
+        '<button type="button" class="btn-action" onclick="checkInput(' + idx + ')">Confirmar</button></div>' +
+        (hint ? '<span class="input-hint">💡 ' + hint + '</span>' : '');
+    } else if(q.type === 'sort'){
+      var ordemInicial = embaralharOrdemInicial(q.items.length);
+      bodyHTML = '<div class="sortable-list" id="sort-list-' + idx + '">' +
+        ordemInicial.map(function(posOriginal){
+          return '<div class="sort-item" data-pos="' + posOriginal + '">' +
+                 '<span>' + escapeHTML(q.items[posOriginal]) + '</span>' +
+                 '<div class="sort-actions">' +
+                 '<button type="button" class="btn-sort" data-idx="' + idx + '" data-dir="-1">▲</button>' +
+                 '<button type="button" class="btn-sort" data-idx="' + idx + '" data-dir="1">▼</button>' +
+                 '</div></div>';
+        }).join('') +
+        '</div><button type="button" class="btn-action" id="btn-sort-' + idx + '" style="margin-top:12px;" onclick="checkSort(' + idx + ')">Verificar Ordem</button>';
+    } else if(q.type === 'match'){
+      var rightPairs = shuffle(q.pairs.map(function(p, pIdx){ return { pIdx:pIdx, right:p.right }; }));
+      bodyHTML = '<div class="match-status" id="match-status-' + idx + '">Pares corretos: <span class="contador-txt" id="match-count-' + idx + '">0</span> de ' + q.pairs.length + '</div>' +
+        '<div class="match-grid">' +
+        '<div class="match-col" id="match-l-' + idx + '">' +
+        q.pairs.map(function(p, pIdx){
+          return '<button type="button" class="match-btn" data-type="l" data-idx="' + pIdx + '" onclick="clickMatch(' + idx + ',\'l\',' + pIdx + ')">' + escapeHTML(p.left) + '</button>';
+        }).join('') + '</div>' +
+        '<div class="match-col" id="match-r-' + idx + '">' +
+        rightPairs.map(function(rp, rIdx){
+          return '<button type="button" class="match-btn" data-type="r" data-ridx="' + rIdx + '" data-pair="' + rp.pIdx + '" onclick="clickMatch(' + idx + ',\'r\',' + rIdx + ')">' + escapeHTML(rp.right) + '</button>';
+        }).join('') + '</div></div>';
+    } else if(q.type === 'buckets'){
+      bodyHTML = '<div class="bucket-pool" id="pool-' + idx + '">' +
+        q.items.map(function(it, iIdx){
+          return '<span class="chip-item" id="chip-' + idx + '-' + iIdx + '" onclick="pickChip(event,' + idx + ',' + iIdx + ')">' + escapeHTML(it.text) + '</span>';
+        }).join('') + '</div>' +
+        '<div class="buckets-container" id="buckets-container-' + idx + '">' +
+        q.buckets.map(function(bName, bIdx){
+          return '<div class="bucket" data-bidx="' + bIdx + '" onclick="placeChip(' + idx + ',' + bIdx + ')">' +
+                 '<div class="bucket-title">📂 ' + escapeHTML(bName) + ' (clique para colocar)</div>' +
+                 '<div class="bucket-items" id="b-items-' + idx + '-' + bIdx + '"></div></div>';
+        }).join('') +
+        '</div><button type="button" class="btn-action" id="btn-buckets-' + idx + '" style="margin-top:12px;" onclick="checkBuckets(' + idx + ')">Conferir Distribuição</button>';
+    } else if(q.type === 'gap'){
+      bodyHTML = '<div style="background:#070c16;padding:18px;border:2px solid var(--border);border-radius:10px;font-family:monospace;margin:16px 0;font-size:1rem;color:#fff;line-height:1.7;">' +
+        q.snippet.replace('_____1_____', '<select class="gap-select" id="gap-sel-' + idx + '">' +
+          '<option value="">-- escolha --</option>' +
+          q.options.map(function(o){ return '<option value="' + escapeHTML(o) + '">' + escapeHTML(o) + '</option>'; }).join('') +
+          '</select>') +
+        '</div><button type="button" class="btn-action" id="btn-gap-' + idx + '" onclick="checkGap(' + idx + ')">Confirmar Lacuna</button>';
+    } else if(q.type === 'hotspot'){
+      bodyHTML = '<div class="hotspot-grid">' +
+        q.cards.map(function(c){
+          return '<div class="hot-card" onclick="clickHotspot(' + idx + ',\'' + c.key + '\',this)">' +
+                 '<span class="emoji">' + c.emoji + '</span><span class="titulo">' + escapeHTML(c.title) + '</span></div>';
+        }).join('') + '</div>';
+    } else if(q.type === 'errorcode'){
+      bodyHTML = '<div class="code-error-box">' +
+        q.lines.map(function(l, lIdx){
+          return '<div class="code-line" data-lidx="' + lIdx + '" onclick="clickErrorLine(' + idx + ',' + lIdx + ')">' +
+                 '<span class="line-no">' + (lIdx + 1) + '</span>' +
+                 '<code style="background:transparent;border:none;padding:0;color:inherit;">' + escapeHTML(l) + '</code></div>';
+        }).join('') + '</div>';
+    }
+
+    card.innerHTML =
+      '<div class="q-badge">' + q.badge + '</div>' +
+      '<div class="q-statement">' + escapeHTML(q.title) + '</div>' +
+      (q.sub ? '<div class="q-subtext">' + escapeHTML(q.sub) + '</div>' : '') +
+      bodyHTML +
+      '<div class="feedback-box" id="fb-' + idx + '"></div>' +
+      '<div class="q-footer">' +
+        '<button type="button" class="btn-action btn-sec" onclick="showQuestion(Math.max(0,' + (idx - 1) + '))" ' + (idx === 0 ? 'disabled' : '') + '>⬅ Anterior</button>' +
+        '<span style="font-size:0.85rem;color:var(--text-muted);font-weight:800;">' + (idx + 1) + ' / ' + DATABASE.length + '</span>' +
+        '<button type="button" class="btn-action" onclick="nextOrFinish(' + idx + ')">' + (idx === DATABASE.length - 1 ? 'Finalizar Desafio 🏁' : 'Próxima ➡') + '</button>' +
+      '</div>';
+    viewport.appendChild(card);
+  });
+
+  document.querySelectorAll('.btn-sort').forEach(function(b){
+    b.addEventListener('click', function(){
+      moveSort(parseInt(b.dataset.idx, 10), b, parseInt(b.dataset.dir, 10));
+    });
+  });
+}
+
+function embaralharOrdemInicial(len){
+  var arr = [];
+  for(var i = 0; i < len; i++) arr.push(i);
+  do { arr = shuffle(arr); } while (arr.every(function(v, i){ return v === i; }));
+  return arr;
+}
+
+function registerAnswer(qIdx, isOk, expText, respostaDada) {
+  if (userAnswers[qIdx] && userAnswers[qIdx].status !== 'branco') return;
+  userAnswers[qIdx] = {
+    status: isOk ? 'ok' : 'no',
+    resposta: respostaDada || null,
+    questao: DATABASE[qIdx]
+  };
+  var fb = document.getElementById('fb-' + qIdx);
+  fb.className = 'feedback-box show ' + (isOk ? 'ok' : 'no');
+  fb.innerHTML = '<strong>' + (isOk ? '✅ Resposta Correta!' : '❌ Resposta Incorreta.') + '</strong><br>' + escapeHTML(expText) +
+    (respostaDada ? '<br><small style="opacity:0.8;">Sua resposta: <em>' + escapeHTML(respostaDada) + '</em></small>' : '');
+  var dot = document.getElementById('dot-' + qIdx);
+  if (dot) dot.className = 'nav-dot ' + (isOk ? 'done-ok' : 'done-no');
+  if (isOk) { score += 100 + (streak * 20); streak++; } else { streak = 0; }
+  updateHUD();
+}
+
+function checkChoice(qIdx, optIdx) {
+  var q = DATABASE[qIdx];
+  var isOk = q.options[optIdx].ok;
+  var btns = document.querySelectorAll('#q-card-' + qIdx + ' .opt-btn');
+  btns.forEach(function(b, i){
+    b.disabled = true;
+    if (q.options[i].ok) b.classList.add('correct');
+    else if (i === optIdx) b.classList.add('wrong');
+  });
+  registerAnswer(qIdx, isOk, q.exp, q.options[optIdx].t);
+}
+
+function checkTF(qIdx, val) {
+  var q = DATABASE[qIdx];
+  var isOk = (q.ok === val);
+  var btns = document.querySelectorAll('#q-card-' + qIdx + ' .opt-btn');
+  btns.forEach(function(b){ b.disabled = true; });
+  if (val === true) btns[0].classList.add(isOk ? 'correct' : 'wrong');
+  else btns[1].classList.add(isOk ? 'correct' : 'wrong');
+  registerAnswer(qIdx, isOk, q.exp, val ? 'Verdadeiro' : 'Falso');
+}
+
+function toggleMulti(qIdx, oIdx) {
+  if (userAnswers[qIdx]) return;
+  if (!multiState[qIdx]) multiState[qIdx] = new Set();
+  var set = multiState[qIdx];
+  var btn = document.querySelectorAll('#multi-opts-' + qIdx + ' .opt-btn')[oIdx];
+  if (set.has(oIdx)) {
+    set.delete(oIdx);
+    btn.classList.remove('selected-multi');
+    btn.querySelector('.chk-box').textContent = '⬜';
+  } else {
+    set.add(oIdx);
+    btn.classList.add('selected-multi');
+    btn.querySelector('.chk-box').textContent = '☑️';
+  }
+}
+
+function checkMulti(qIdx) {
+  if (userAnswers[qIdx] !== undefined) return;
+  var q = DATABASE[qIdx];
+  var chosen = multiState[qIdx] || new Set();
+  if (chosen.size === 0) { alert('Marque ao menos uma opção antes de confirmar.'); return; }
+  var correctIndices = q.options.map(function(o, i){ return o.ok ? i : null; }).filter(function(i){ return i !== null; });
+  var isOk = correctIndices.length === chosen.size && correctIndices.every(function(i){ return chosen.has(i); });
+  var btns = document.querySelectorAll('#multi-opts-' + qIdx + ' .opt-btn');
+  btns.forEach(function(b, i){
+    b.disabled = true;
+    if (q.options[i].ok && chosen.has(i)) { b.className = 'opt-btn correct'; b.querySelector('.chk-box').textContent = '✅'; }
+    else if (q.options[i].ok && !chosen.has(i)) { b.className = 'opt-btn missed'; b.querySelector('.chk-box').textContent = '⚠️'; }
+    else if (!q.options[i].ok && chosen.has(i)) { b.className = 'opt-btn wrong'; b.querySelector('.chk-box').textContent = '❌'; }
+  });
+  var btnConf = document.getElementById('btn-multi-' + qIdx);
+  if (btnConf) { btnConf.disabled = true; btnConf.textContent = 'Respondido'; }
+  var respTexto = Array.from(chosen).sort().map(function(i){ return q.options[i].t; }).join(' | ');
+  registerAnswer(qIdx, isOk, q.exp, respTexto);
+}
+
+function checkInput(qIdx) {
+  var q = DATABASE[qIdx];
+  var input = document.getElementById('input-' + qIdx);
+  var raw = input.value.trim();
+  if (!raw) { alert('Digite algo antes de confirmar.'); return; }
+  input.disabled = true;
+  var isOk = false;
+  var respDada = raw;
+
+  if (q.type === 'number') {
+    var texto = raw.toLowerCase();
+    if (q.aceitaPorExtenso && q.aceitaPorExtenso.indexOf(texto) !== -1) {
+      isOk = true;
+    } else {
+      var num = normalizarNumero(raw);
+      isOk = !isNaN(num) && (num === q.answer);
+    }
+  } else if (q.exato) {
+    isOk = raw.toLowerCase().trim() === q.answer.toLowerCase();
+  } else {
+    isOk = raw.toLowerCase().indexOf(q.answer) !== -1;
+  }
+
+  input.style.borderColor = isOk ? 'var(--ok)' : 'var(--no)';
+  input.style.background = isOk ? 'rgba(16,185,129,0.1)' : 'rgba(239,68,68,0.1)';
+  registerAnswer(qIdx, isOk, q.exp, respDada + (isOk ? '' : ' (esperado: ' + q.answer + ')'));
+}
+
+function moveSort(qIdx, btn, dir) {
+  if (userAnswers[qIdx]) return;
+  var list = document.getElementById('sort-list-' + qIdx);
+  var item = btn.closest('.sort-item');
+  var items = Array.from(list.children);
+  var iIdx = items.indexOf(item);
+  var targetIdx = iIdx + dir;
+  if (targetIdx < 0 || targetIdx >= items.length) return;
+  if (dir === 1) list.insertBefore(items[targetIdx], item);
+  else list.insertBefore(item, items[targetIdx]);
+}
+
+function checkSort(qIdx) {
+  if (userAnswers[qIdx] !== undefined) return;
+  var q = DATABASE[qIdx];
+  var list = document.getElementById('sort-list-' + qIdx);
+  var items = Array.from(list.children);
+  var isOk = true;
+  var respostaDada = [];
+  items.forEach(function(c, i){
+    var pos = parseInt(c.dataset.pos, 10);
+    respostaDada.push((i + 1) + '. ' + q.items[pos]);
+    if (pos === q.correctOrder[i]) c.classList.add('correct-pos');
+    else { c.classList.add('wrong-pos'); isOk = false; }
+  });
+  list.querySelectorAll('button').forEach(function(b){ b.disabled = true; });
+  var btn = document.getElementById('btn-sort-' + qIdx);
+  if (btn) { btn.disabled = true; btn.textContent = 'Respondido'; }
+  registerAnswer(qIdx, isOk, q.exp, respostaDada.join(' → '));
+}
+
+function clickMatch(qIdx, side, val) {
+  if (userAnswers[qIdx] !== undefined) return;
+  if (!matchState[qIdx]) matchState[qIdx] = { l:null, r:null, matches:{}, erros:0 };
+  var st = matchState[qIdx];
+  var elSide = side === 'l'
+    ? document.querySelector('#match-l-' + qIdx + ' [data-idx="' + val + '"]')
+    : document.querySelector('#match-r-' + qIdx + ' [data-ridx="' + val + '"]');
+
+  if (side === 'l') {
+    document.querySelectorAll('#match-l-' + qIdx + ' .match-btn').forEach(function(b){ b.classList.remove('selected'); });
+    st.l = val;
+    if(elSide) elSide.classList.add('selected');
+  } else {
+    document.querySelectorAll('#match-r-' + qIdx + ' .match-btn').forEach(function(b){ b.classList.remove('selected'); });
+    st.r = val;
+    if(elSide) elSide.classList.add('selected');
+  }
+
+  if (st.l !== null && st.r !== null) {
+    var q = DATABASE[qIdx];
+    var elDir = document.querySelector('#match-r-' + qIdx + ' [data-ridx="' + st.r + '"]');
+    var pairIdxDir = elDir ? parseInt(elDir.dataset.pair, 10) : -1;
+    var isCorrectPair = (st.l === pairIdxDir);
+    if (isCorrectPair) {
+      var elEsq = document.querySelector('#match-l-' + qIdx + ' [data-idx="' + st.l + '"]');
+      if(elEsq) { elEsq.classList.add('matched'); elEsq.disabled = true; }
+      if(elDir) { elDir.classList.add('matched'); elDir.disabled = true; }
+      st.matches[st.l] = true;
+      var contEl = document.getElementById('match-count-' + qIdx);
+      if (contEl) contEl.textContent = Object.keys(st.matches).length;
+    } else {
+      st.erros++;
+      if(elDir) { elDir.classList.add('wrong-flash'); setTimeout(function(){ elDir.classList.remove('wrong-flash'); }, 400); }
+    }
+    st.l = null; st.r = null;
+    document.querySelectorAll('#q-card-' + qIdx + ' .match-btn').forEach(function(b){ b.classList.remove('selected'); });
+    if (Object.keys(st.matches).length === q.pairs.length) {
+      var isPerfeito = st.erros === 0;
+      var expFinal = q.exp + (isPerfeito ? '' : ' (com ' + st.erros + ' tentativa(s) com erro)');
+      registerAnswer(qIdx, isPerfeito, expFinal, 'Todos os ' + q.pairs.length + ' pares corretos' + (isPerfeito ? '' : ' — ' + st.erros + ' erro(s)'));
+    }
+  }
+}
+
+function pickChip(e, qIdx, chipIdx) {
+  if (e && e.stopPropagation) e.stopPropagation();
+  if (userAnswers[qIdx] !== undefined) return;
+  if (!bucketState[qIdx]) bucketState[qIdx] = { selected:null, assigned:{} };
+  bucketState[qIdx].selected = chipIdx;
+  document.querySelectorAll('#q-card-' + qIdx + ' .chip-item').forEach(function(c){
+    if (c.id === 'chip-' + qIdx + '-' + chipIdx) c.classList.add('active-chip');
+    else c.classList.remove('active-chip');
+  });
+}
+
+function placeChip(qIdx, bucketIdx) {
+  var st = bucketState[qIdx];
+  if (!st || st.selected === null) return;
+  if (userAnswers[qIdx] !== undefined) return;
+  var chipEl = document.getElementById('chip-' + qIdx + '-' + st.selected);
+  if (!chipEl) return;
+  var targetBucket = document.getElementById('b-items-' + qIdx + '-' + bucketIdx);
+  targetBucket.appendChild(chipEl);
+  chipEl.classList.remove('active-chip');
+  st.assigned[st.selected] = bucketIdx;
+  st.selected = null;
+}
+
+function checkBuckets(qIdx) {
+  if (userAnswers[qIdx] !== undefined) return;
+  var q = DATABASE[qIdx];
+  var st = bucketState[qIdx] || { assigned:{} };
+  var allAssigned = q.items.every(function(it, i){ return st.assigned[i] !== undefined; });
+  if (!allAssigned) { alert('Distribua todos os itens nos cestos antes de conferir!'); return; }
+  var isOk = true;
+  var respostaDada = [];
+  q.items.forEach(function(it, i){
+    var chipEl = document.getElementById('chip-' + qIdx + '-' + i);
+    if (st.assigned[i] === it.b) {
+      if(chipEl) chipEl.classList.add('chip-ok');
+      respostaDada.push('"' + it.text.substring(0, 30) + '..." → ' + q.buckets[st.assigned[i]] + ' ✓');
+    } else {
+      isOk = false;
+      respostaDada.push('"' + it.text.substring(0, 30) + '..." → ' + q.buckets[st.assigned[i]] + ' ✗ (correto: ' + q.buckets[it.b] + ')');
+    }
+  });
+  document.querySelectorAll('#q-card-' + qIdx + ' .chip-item').forEach(function(c){ c.classList.add('travado'); });
+  document.querySelectorAll('#q-card-' + qIdx + ' .bucket').forEach(function(b){ b.classList.add('travado'); });
+  var btn = document.getElementById('btn-buckets-' + qIdx);
+  if (btn) { btn.disabled = true; btn.textContent = 'Respondido'; }
+  registerAnswer(qIdx, isOk, q.exp, respostaDada.join(' | '));
+}
+
+function checkGap(qIdx) {
+  if (userAnswers[qIdx] !== undefined) return;
+  var q = DATABASE[qIdx];
+  var sel = document.getElementById('gap-sel-' + qIdx);
+  if (!sel.value) { alert('Escolha uma opção antes de confirmar.'); return; }
+  var isOk = (sel.value === q.correct);
+  sel.disabled = true;
+  var btn = document.getElementById('btn-gap-' + qIdx);
+  if (btn) { btn.disabled = true; btn.textContent = 'Respondido'; }
+  registerAnswer(qIdx, isOk, q.exp, sel.value);
+}
+
+function clickHotspot(qIdx, keyName, el) {
+  if (userAnswers[qIdx] !== undefined) return;
+  var q = DATABASE[qIdx];
+  var isOk = (keyName === q.target);
+  document.querySelectorAll('#q-card-' + qIdx + ' .hot-card').forEach(function(c){ c.classList.remove('picked','ok','no'); });
+  el.classList.add('picked');
+  el.classList.add(isOk ? 'ok' : 'no');
+  var cardClicado = q.cards.filter(function(c){ return c.key === keyName; })[0];
+  registerAnswer(qIdx, isOk, q.exp, cardClicado ? cardClicado.title : keyName);
+}
+
+function clickErrorLine(qIdx, lineIdx) {
+  if (userAnswers[qIdx] !== undefined) return;
+  var q = DATABASE[qIdx];
+  var isOk = (lineIdx === q.errLine);
+  var lines = document.querySelectorAll('#q-card-' + qIdx + ' .code-line');
+  lines.forEach(function(l){ l.style.pointerEvents = 'none'; });
+  if (isOk) {
+    lines[lineIdx].classList.add('selected-ok');
+    lines[lineIdx].style.borderLeft = '5px solid var(--ok)';
+  } else {
+    lines[lineIdx].classList.add('selected-no');
+    lines[lineIdx].style.borderLeft = '5px solid var(--no)';
+    lines[q.errLine].classList.add('selected-ok');
+    lines[q.errLine].style.borderLeft = '5px solid var(--ok)';
+    lines[q.errLine].classList.add('complemento');
+  }
+  registerAnswer(qIdx, isOk, q.exp, 'Linha ' + (lineIdx + 1) + ': "' + q.lines[lineIdx].substring(0, 60) + '..."');
+}
+
+function nextOrFinish(idx) {
+  if (idx < DATABASE.length - 1) { showQuestion(idx + 1); }
+  else {
+    var brancos = DATABASE.filter(function(_, i){ return userAnswers[i] === undefined; }).length;
+    if (brancos > 0) {
+      if (!confirm('Você tem ' + brancos + ' questão(ões) sem responder — serão contadas como EM BRANCO.\n\nDeseja finalizar assim mesmo?\n\n(Cancele para voltar e revisar)')) return;
+    }
+    showFinalReport();
+  }
+}
+
+function showFinalReport() {
+  document.getElementById('questions-viewport').style.display = 'none';
+  document.getElementById('dots-container').style.display = 'none';
+  var report = document.getElementById('final-report');
+  report.classList.add('show');
+  var total = DATABASE.length;
+  var corretCount = 0, erradoCount = 0, brancoCount = 0;
+  DATABASE.forEach(function(_, i){
+    if (userAnswers[i] === undefined) brancoCount++;
+    else if (userAnswers[i].status === 'ok') corretCount++;
+    else erradoCount++;
+  });
+  var pct = Math.round((corretCount / total) * 100);
+  document.getElementById('final-score-txt').textContent = corretCount + ' / ' + total;
+  document.getElementById('rep-ok').textContent = corretCount;
+  document.getElementById('rep-no').textContent = erradoCount;
+  document.getElementById('rep-branco').textContent = brancoCount;
+  var badge = document.getElementById('final-feedback-badge');
+  if (pct >= 85) { badge.textContent = '🏆 Nível Ouro: Domínio pleno do Tema 05!'; badge.style.color = 'var(--ok)'; }
+  else if (pct >= 65) { badge.textContent = '👏 Nível Prata: Bom rendimento! Revise os pontos com erro.'; badge.style.color = 'var(--accent)'; }
+  else { badge.textContent = '📖 Nível Bronze: Recomenda-se reler o Guia Rápido e refazer o desafio.'; badge.style.color = 'var(--no)'; }
+
+  var repText = '====================================================\n';
+  repText += 'RELATÓRIO OFICIAL: DESAFIO TEMA 05 (20 QUESTÕES)\n';
+  repText += 'Data: ' + new Date().toLocaleString('pt-BR') + '\n';
+  repText += 'Acertos: ' + corretCount + ' | Erros: ' + erradoCount + ' | Em branco: ' + brancoCount + '\n';
+  repText += 'Aproveitamento: ' + pct + '% • Pontuação: ' + score + ' pts\n';
+  repText += '----------------------------------------------------\n';
+  DATABASE.forEach(function(q, i){
+    var ua = userAnswers[i];
+    var status;
+    if (ua === undefined) status = '[BRANCO]';
+    else if (ua.status === 'ok') status = '[ACERTO]';
+    else status = '[ERRO]';
+    var tipo = q.badge.split('•')[0].trim();
+    repText += 'Q' + (i + 1).toString().padStart(2, '0') + ': ' + status + ' — ' + tipo + '\n';
+    if (ua && ua.resposta) {
+      repText += '      Resposta dada: ' + String(ua.resposta).substring(0, 150) + '\n';
+    }
+  });
+  repText += '====================================================';
+  document.getElementById('report-copy-box').value = repText;
+}
+
+document.getElementById('btn-copy-rep').addEventListener('click', function(){
+  var box = document.getElementById('report-copy-box');
+  var btn = document.getElementById('btn-copy-rep');
+  box.select();
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(box.value).then(function(){
+      btn.textContent = '✅ Copiado com Sucesso!';
+      setTimeout(function(){ btn.textContent = '📋 Copiar Resumo'; }, 2000);
+    }).catch(function(){
+      try { document.execCommand('copy'); btn.textContent = '✅ Copiado!';
+        setTimeout(function(){ btn.textContent = '📋 Copiar Resumo'; }, 2000); } catch(e){}
+    });
+  } else {
+    try {
+      document.execCommand('copy');
+      btn.textContent = '✅ Copiado com Sucesso!';
+      setTimeout(function(){ btn.textContent = '📋 Copiar Resumo'; }, 2000);
+    } catch(e){
+      alert('Selecione o texto manualmente (Ctrl+A / Ctrl+C).');
+    }
+  }
+});
+
+function escapeHTML(str) {
+  return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+function shuffle(arr) {
+  var a = arr.slice();
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+  }
+  return a;
+}
+
+window.addEventListener('DOMContentLoaded', initApp);
+</script>
+</body>
+</html>

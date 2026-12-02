@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💻 Laboratórios Práticos • Tema 05 — Produção Multimídia</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+  background:linear-gradient(135deg,#0a0f1e 0%,#2e1065 55%,#0c4a6e 100%);
+  min-height:100vh;padding:24px 16px 80px;color:#1e293b;}
+.container{max-width:1100px;margin:0 auto;}
+.header{text-align:center;margin-bottom:24px;padding:32px 20px;background:#fff;
+  border-radius:24px;box-shadow:0 20px 60px rgba(0,0,0,.45);}
+.header h1{font-size:1.8rem;color:#0f172a;margin-bottom:8px;}
+.header h1 span{color:#7c3aed;}
+.header p{color:#64748b;font-size:.94rem;max-width:780px;margin:0 auto;line-height:1.55;}
+.badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px;}
+.badges span{background:#7c3aed;color:#fff;padding:4px 14px;border-radius:30px;
+  font-weight:700;font-size:.72rem;letter-spacing:.5px;}
+.badges span.azul{background:#0284c7;}
+.badges span.verde{background:#10b981;}
+.badges span.laranja{background:#ea580c;}
+.badges span.rosa{background:#ec4899;}
+.filtros{display:flex;gap:6px;overflow-x:auto;padding:8px 4px;margin-bottom:20px;
+  background:#fff;border-radius:16px;box-shadow:0 4px 14px rgba(0,0,0,.1);}
+.filtro-btn{background:#f8fafc;color:#64748b;border:1px solid #cbd5e1;
+  padding:8px 16px;border-radius:30px;font-size:.78rem;font-weight:700;
+  cursor:pointer;white-space:nowrap;transition:.2s;font-family:inherit;}
+.filtro-btn:hover{color:#7c3aed;border-color:#7c3aed;}
+.filtro-btn.active{background:#7c3aed;color:#fff;border-color:#7c3aed;}
+.lab{background:#fff;border-radius:20px;padding:28px;margin-bottom:24px;
+  box-shadow:0 10px 30px rgba(0,0,0,.15);scroll-margin-top:20px;}
+.lab-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;
+  padding-bottom:14px;border-bottom:2px solid #f1f5f9;}
+.lab-num{background:#7c3aed;color:#fff;padding:4px 12px;border-radius:8px;
+  font-size:.72rem;font-weight:900;letter-spacing:.5px;}
+.lab-num.azul{background:#0284c7;}
+.lab-num.verde{background:#10b981;}
+.lab-num.laranja{background:#ea580c;}
+.lab-num.rosa{background:#ec4899;}
+.lab-head h2{font-size:1.3rem;color:#0f172a;flex:1;min-width:220px;}
+.lab-head .categoria{font-size:.68rem;background:#f5f3ff;color:#7c3aed;
+  padding:3px 10px;border-radius:20px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;}
+.lab p.desc{color:#64748b;font-size:.9rem;line-height:1.6;margin-bottom:14px;}
+.lab-actions{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;}
+.lab-actions button{background:#f8fafc;border:1px solid #cbd5e1;color:#475569;
+  padding:6px 14px;border-radius:6px;font-size:.75rem;font-weight:700;
+  cursor:pointer;font-family:inherit;transition:.2s;}
+.lab-actions button:hover{background:#7c3aed;color:#fff;border-color:#7c3aed;}
+.code-box{background:#0f172a;border-radius:12px;padding:16px 18px;margin-bottom:14px;
+  overflow-x:auto;max-height:460px;overflow-y:auto;display:none;}
+.code-box.show{display:block;}
+.code-box pre{color:#e2e8f0;font-family:'Courier New',monospace;font-size:.76rem;
+  line-height:1.55;white-space:pre;margin:0;}
+.code-box::-webkit-scrollbar{width:8px;height:8px;}
+.code-box::-webkit-scrollbar-thumb{background:#334155;border-radius:4px;}
+.preview-frame{background:#f8fafc;border:2px dashed #cbd5e1;border-radius:12px;
+  padding:8px;margin-bottom:14px;overflow:hidden;display:none;}
+.preview-frame.show{display:block;}
+.preview-frame iframe{width:100%;min-height:520px;border:none;border-radius:8px;background:#fff;}
+.conceitos{background:#f5f3ff;border-left:5px solid #7c3aed;border-radius:10px;
+  padding:14px 18px;font-size:.86rem;color:#334155;line-height:1.7;}
+.conceitos h4{font-size:.78rem;color:#6d28d9;text-transform:uppercase;
+  letter-spacing:.5px;margin-bottom:8px;font-weight:900;}
+.conceitos ul{padding-left:20px;margin-bottom:8px;}
+.conceitos li{margin-bottom:4px;}
+.conceitos .observar{background:#fff;border-radius:8px;padding:10px 14px;margin-top:10px;
+  border-left:3px solid #10b981;}
+.conceitos .observar h5{font-size:.74rem;color:#15803d;text-transform:uppercase;
+  letter-spacing:.5px;margin-bottom:6px;font-weight:900;}
+.projeto-card{background:linear-gradient(135deg,#7c3aed,#a855f7);color:#fff;
+  border-radius:20px;padding:28px;margin-bottom:24px;box-shadow:0 10px 30px rgba(124,58,237,.4);}
+.projeto-card h2{font-size:1.3rem;margin-bottom:10px;display:flex;align-items:center;gap:10px;}
+.projeto-card p{font-size:.9rem;line-height:1.6;margin-bottom:16px;color:#f3e8ff;}
+.projeto-card .botoes{display:flex;gap:10px;flex-wrap:wrap;}
+.projeto-card .botoes a{display:inline-flex;align-items:center;gap:8px;
+  background:#fff;color:#7c3aed;padding:10px 20px;border-radius:30px;
+  text-decoration:none;font-weight:800;font-size:.86rem;transition:.2s;}
+.projeto-card .botoes a:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.3);}
+.projeto-card .botoes a.sec{background:rgba(255,255,255,.2);color:#fff;
+  border:1px solid rgba(255,255,255,.4);}
+.projeto-card .botoes a.sec:hover{background:rgba(255,255,255,.3);}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);
+  background:#16a34a;color:#fff;padding:12px 24px;border-radius:30px;font-weight:800;
+  font-size:.88rem;box-shadow:0 10px 30px rgba(0,0,0,.4);transition:transform .3s;z-index:999;}
+.toast.show{transform:translateX(-50%) translateY(0);}
+code{background:#e2e8f0;color:#6d28d9;padding:2px 6px;border-radius:4px;font-family:'Courier New',monospace;font-size:.88em;font-weight:bold;}
+@media (max-width:720px){
+  .lab{padding:18px 14px;}
+  .lab-head h2{font-size:1.1rem;}
+  .code-box{max-height:400px;}
+  .preview-frame iframe{min-height:560px;}
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header class="header">
+    <h1>💻 Laboratórios Práticos <span>• Tema 05</span></h1>
+    <p>Produção de Conteúdo Multimídia — 8 projetos interativos, um por pilar da apostila: planejamento, storytelling, produção de vídeo, design, áudio, animação, acessibilidade e métricas. Cada lab tem Preview, Ver Código, Copiar, OneCompiler e Baixar.</p>
+    <div class="badges">
+      <span>📖 Storytelling</span>
+      <span class="azul">🎥 Vídeo</span>
+      <span class="rosa">🎨 Design</span>
+      <span class="laranja">🎙️ Áudio</span>
+      <span class="azul">✨ Animação</span>
+      <span class="verde">♿ Acessibilidade</span>
+    </div>
+  </header>
+
+  <nav class="filtros">
+    <button type="button" class="filtro-btn active" data-filtro="todos">🌟 Todos os 8</button>
+    <button type="button" class="filtro-btn" data-filtro="story">📖 Storytelling</button>
+    <button type="button" class="filtro-btn" data-filtro="video">🎥 Vídeo</button>
+    <button type="button" class="filtro-btn" data-filtro="design">🎨 Design</button>
+    <button type="button" class="filtro-btn" data-filtro="audio">🎙️ Áudio</button>
+    <button type="button" class="filtro-btn" data-filtro="anim">✨ Animação</button>
+    <button type="button" class="filtro-btn" data-filtro="acess">♿ Acessibilidade</button>
+    <button type="button" class="filtro-btn" data-filtro="metrica">📈 Métricas</button>
+  </nav>
+
+  <main id="labs-container">
+
+    <!-- ===================== LAB 01 — ROTEIRO ===================== -->
+    <article class="lab" id="lab01" data-categoria="story">
+      <div class="lab-head">
+        <span class="lab-num">LAB 01</span>
+        <h2>Simulador de roteiro em 3 atos</h2>
+        <span class="categoria">Storytelling</span>
+      </div>
+      <p class="desc">Preencha os campos de cada ato (Introdução, Desenvolvimento, Conclusão) e o gerador monta o roteiro com estrutura clássica de storytelling. Depois exporte como texto ou copie.</p>
+      <div class="lab-actions">
+        <button type="button" onclick="togglePreview('lab01')">🧪 Preview</button>
+        <button type="button" onclick="mostrarCodigo('lab01')">📄 Ver Código</button>
+        <button type="button" onclick="copiarLab('lab01')">📋 Copiar</button>
+        <button type="button" onclick="abrirOneCompiler('lab01')">▶️ OneCompiler</button>
+        <button type="button" onclick="baixarLab('lab01')">⬇️ Baixar</button>
+      </div>
+      <div class="code-box" id="code-lab01">
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="pt-BR"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;Simulador de roteiro em 3 atos&lt;/title&gt;
+  &lt;style&gt;
+body{font-family:Segoe UI,sans-serif;padding:20px;background:#f8fafc;color:#0f172a;max-width:800px;margin:0 auto}h2{font-size:1.1rem;color:#7c3aed;margin-bottom:14px}h3{font-size:.9rem;margin:14px 0 8px}.ato{background:#fff;border:1px solid #cbd5e1;border-left:5px solid #7c3aed;border-radius:8px;padding:14px;margin-bottom:10px}.ato h4{margin:0 0 8px;font-size:.88rem;color:#5b21b6;display:flex;gap:6px;align-items:center}.ato label{display:block;font-size:.72rem;font-weight:700;color:#64748b;margin-top:8px;margin-bottom:3px;text-transform:uppercase;letter-spacing:.3px}.ato input,.ato textarea{width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:6px;font-family:inherit;font-size:.85rem;resize:vertical}.ato textarea{min-height:48px}.acoes{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap}.btn{padding:10px 18px;border:none;border-radius:8px;font-weight:800;font-size:.86rem;cursor:pointer;font-family:inherit}.btn-gerar{background:#7c3aed;color:#fff}.btn-limpar{background:#e2e8f0;color:#475569}.resultado{background:#0f172a;color:#e2e8f0;padding:16px;border-radius:10px;font-family:'Courier New',monospace;font-size:.82rem;white-space:pre-wrap;line-height:1.6;min-height:120px;display:none}.resultado.show{display:block}
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h2&gt;📖 Gerador de roteiro em 3 atos&lt;/h2&gt;
+&lt;div class="ato"&gt;&lt;h4&gt;🎬 ATO 1 — Introdução&lt;/h4&gt;&lt;label&gt;Quem é o protagonista?&lt;/label&gt;&lt;input id="a1p" value="Aluno do ensino médio sem perspectiva de carreira"&gt;&lt;label&gt;Qual o cenário?&lt;/label&gt;&lt;input id="a1c" value="Cidade do interior, jovem termina o ensino médio sem saber o que fazer"&gt;&lt;/div&gt;
+&lt;div class="ato"&gt;&lt;h4&gt;⚡ ATO 2 — Desenvolvimento&lt;/h4&gt;&lt;label&gt;Qual o conflito/obstáculo?&lt;/label&gt;&lt;textarea id="a2x"&gt;Descobre o curso de programação, mas tem medo de não conseguir aprender&lt;/textarea&gt;&lt;label&gt;Como o obstáculo é superado?&lt;/label&gt;&lt;textarea id="a2s"&gt;Com projetos práticos, mentoria e apoio dos colegas, cria seu primeiro site em 4 semanas&lt;/textarea&gt;&lt;/div&gt;
+&lt;div class="ato"&gt;&lt;h4&gt;✅ ATO 3 — Conclusão&lt;/h4&gt;&lt;label&gt;Qual a resolução?&lt;/label&gt;&lt;textarea id="a3r"&gt;Consegue seu primeiro estágio em tecnologia e descobre uma nova carreira&lt;/textarea&gt;&lt;label&gt;Qual a chamada para ação (CTA)?&lt;/label&gt;&lt;input id="a3cta" value="Inscreva-se no ByteHub e transforme sua carreira em programação"&gt;&lt;/div&gt;
+&lt;div class="acoes"&gt;&lt;button class="btn btn-gerar" onclick="gerar()"&gt;🎬 Gerar Roteiro&lt;/button&gt;&lt;button class="btn btn-limpar" onclick="limpar()"&gt;🔄 Limpar&lt;/button&gt;&lt;/div&gt;
+&lt;div class="resultado" id="result"&gt;&lt;/div&gt;
+&lt;script&gt;
+function gerar(){var p=document.getElementById("a1p").value;var c=document.getElementById("a1c").value;var x=document.getElementById("a2x").value;var s=document.getElementById("a2s").value;var r=document.getElementById("a3r").value;var cta=document.getElementById("a3cta").value;var txt="📖 ROTEIRO EM 3 ATOS\n"+"═".repeat(50)+"\n\n"+"🎬 ATO 1 — INTRODUÇÃO\n"+"Protagonista: "+p+"\n"+"Cenário: "+c+"\n\n"+"⚡ ATO 2 — DESENVOLVIMENTO\n"+"Conflito: "+x+"\n"+"Superação: "+s+"\n\n"+"✅ ATO 3 — CONCLUSÃO\n"+"Resolução: "+r+"\n"+"Chamada para ação (CTA): "+cta+"\n\n"+"═".repeat(50)+"\n"+"Duração sugerida: 60 a 90 segundos\n"+"Tom: inspiracional, próximo, empático";var rEl=document.getElementById("result");rEl.textContent=txt;rEl.classList.add("show");}function limpar(){["a1p","a1c","a2x","a2s","a3r","a3cta"].forEach(function(id){document.getElementById(id).value="";});document.getElementById("result").classList.remove("show");}
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+      </div>
+      <div class="preview-frame" id="frame-lab01"><iframe title="Preview LAB 01"></iframe></div>
+      <div class="conceitos">
+        <h4>📘 Conceitos Demonstrados</h4>
+        <ul>
+          <li>Estrutura clássica de <strong>3 atos</strong>: Introdução (protagonista + cenário), Desenvolvimento (conflito + superação) e Conclusão (resolução + CTA).</li>
+          <li>Cada ato responde a uma pergunta do público — quem é o protagonista, qual o dilema, como se resolve.</li>
+          <li>A história só prende se o conflito for real e a resolução for verossímil ao produto/serviço que se está vendendo.</li>
+        </ul>
+        <div class="observar">
+          <h5>🔍 O que Observar no Preview</h5>
+          <ul>
+            <li>Clique em <strong>Gerar Roteiro</strong> e veja o texto estruturado com os dados que você preencheu.</li>
+            <li>Reescreva o conflito do Ato 2 para algo mais específico e observe como a superação fica mais crível.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- ===================== LAB 02 — VÍDEO ===================== -->
+    <article class="lab" id="lab02" data-categoria="video">
+      <div class="lab-head">
+        <span class="lab-num azul">LAB 02</span>
+        <h2>Checklist de produção de vídeo</h2>
+        <span class="categoria">Vídeo</span>
+      </div>
+      <p class="desc">Checklist interativo das 3 fases da produção de vídeo (Pré-Produção, Produção, Pós-Produção) com os itens da apostila. Marque o que já foi feito e veja a porcentagem de prontidão.</p>
+      <div class="lab-actions">
+        <button type="button" onclick="togglePreview('lab02')">🧪 Preview</button>
+        <button type="button" onclick="mostrarCodigo('lab02')">📄 Ver Código</button>
+        <button type="button" onclick="copiarLab('lab02')">📋 Copiar</button>
+        <button type="button" onclick="abrirOneCompiler('lab02')">▶️ OneCompiler</button>
+        <button type="button" onclick="baixarLab('lab02')">⬇️ Baixar</button>
+      </div>
+      <div class="code-box" id="code-lab02">
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="pt-BR"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;Checklist de produção de vídeo&lt;/title&gt;
+  &lt;style&gt;
+body{font-family:Segoe UI,sans-serif;padding:20px;background:#f8fafc;color:#0f172a;max-width:800px;margin:0 auto}h2{font-size:1.1rem;color:#0284c7;margin-bottom:14px}.progresso{background:#fff;border:2px solid #cbd5e1;border-radius:10px;padding:14px;margin-bottom:14px}.barra{height:14px;background:#e2e8f0;border-radius:20px;overflow:hidden;margin-bottom:6px}.barra-fill{height:100%;width:0%;background:linear-gradient(90deg,#0284c7,#7c3aed);transition:width .3s}.progresso .txt{font-size:.8rem;color:#475569;font-weight:700;text-align:right}.fase{background:#fff;border:1px solid #cbd5e1;border-left:5px solid #0284c7;border-radius:8px;padding:14px 18px;margin-bottom:10px}.fase h4{margin:0 0 8px;font-size:.9rem;color:#0369a1}.fase.prod{border-left-color:#ea580c}.fase.prod h4{color:#c2410c}.fase.pos{border-left-color:#10b981}.fase.pos h4{color:#15803d}.fase label{display:flex;align-items:flex-start;gap:8px;padding:5px 0;font-size:.86rem;cursor:pointer;color:#334155}.fase input{margin-top:3px;cursor:pointer;flex-shrink:0}.aviso{background:#fef3c7;border-left:4px solid #f59e0b;padding:10px 14px;border-radius:6px;font-size:.8rem;color:#78350f;margin-top:10px}
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h2&gt;🎥 Checklist de produção de vídeo&lt;/h2&gt;
+&lt;div class="progresso"&gt;&lt;div class="barra"&gt;&lt;div class="barra-fill" id="fill"&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="txt" id="txt"&gt;0 de 15 itens completos ✓&lt;/div&gt;&lt;/div&gt;
+&lt;div class="fase"&gt;&lt;h4&gt;📋 Pré-Produção&lt;/h4&gt;&lt;label&gt;&lt;input type="checkbox" class="item"&gt; Definir objetivo e público-alvo do vídeo&lt;/label&gt;&lt;label&gt;&lt;input type="checkbox" class="item"&gt; Escrever o roteiro com gancho nos primeiros segundos&lt;/label&gt;&lt;label&gt;&lt;input type="checkbox" class="item"&gt; Desenhar storyboard das cenas-chave&lt;/label&gt;&lt;label&gt;&lt;input type="checkbox" class="item"&gt; Escolher locação, elenco e figurino&lt;/label&gt;&lt;label&gt;&lt;input type="checkbox" class="item"&gt; Verificar equipamentos, cenografia e iluminação&lt;/label&gt;&lt;/div&gt;
+&lt;div class="fase prod"&gt;&lt;h4&gt;🎬 Produção&lt;/h4&gt;&lt;label&gt;&lt;input type="checkbox" class="item"&gt; Gravar cenas conforme storyboard&lt;/label&gt;&lt;label&gt;&lt;input type="checkbox" class="item"&gt; Captar áudio com microfone adequado (sem eco)&lt;/label&gt;&lt;label&gt;&lt;input type="checkbox" class="item"&gt; Aplicar técnicas de enquadramento e composição&lt;/label&gt;&lt;label&gt;&lt;input type="checkbox" class="item"&gt; Direcionar elenco e captar variações de tomada&lt;/label&gt;&lt;label&gt;&lt;input type="checkbox" class="item"&gt; Gravar b-roll e planos de apoio&lt;/label&gt;&lt;/div&gt;
+&lt;div class="fase pos"&gt;&lt;h4&gt;✅ Pós-Produção&lt;/h4&gt;&lt;label&gt;&lt;input type="checkbox" class="item"&gt; Selecionar e organizar o material bruto&lt;/label&gt;&lt;label&gt;&lt;input type="checkbox" class="item"&gt; Editar clipes com transições e ritmo adequado&lt;/label&gt;&lt;label&gt;&lt;input type="checkbox" class="item"&gt; Corrigir cores e aplicar gradação visual&lt;/label&gt;&lt;label&gt;&lt;input type="checkbox" class="item"&gt; Mixar áudio: voz, trilha e efeitos equilibrados&lt;/label&gt;&lt;label&gt;&lt;input type="checkbox" class="item"&gt; Exportar em formatos adequados para cada plataforma&lt;/label&gt;&lt;/div&gt;
+&lt;div class="aviso"&gt;💡 Publicar legendas para acessibilidade e otimizar título/descrição (SEO do vídeo) antes de publicar.&lt;/div&gt;
+&lt;script&gt;
+var itens=document.querySelectorAll(".item");function atualizar(){var marcados=document.querySelectorAll(".item:checked").length;var total=itens.length;var pct=Math.round((marcados/total)*100);document.getElementById("fill").style.width=pct+"%";document.getElementById("txt").textContent=marcados+" de "+total+" itens completos ("+pct+"%)";}itens.forEach(function(i){i.addEventListener("change",atualizar);});atualizar();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+      </div>
+      <div class="preview-frame" id="frame-lab02"><iframe title="Preview LAB 02"></iframe></div>
+      <div class="conceitos">
+        <h4>📘 Conceitos Demonstrados</h4>
+        <ul>
+          <li><strong>Pré-Produção:</strong> roteiro, storyboard, locação e equipe — sem isso, a gravação fica improvisada.</li>
+          <li><strong>Produção:</strong> captação de cenas e áudio de qualidade, enquadramento e direção de elenco.</li>
+          <li><strong>Pós-Produção:</strong> edição, correção de cor, mixagem e exportação para cada plataforma.</li>
+        </ul>
+        <div class="observar">
+          <h5>🔍 O que Observar no Preview</h5>
+          <ul>
+            <li>Marque todos os itens de Pré-Produção e veja como a barra ainda mostra pós e produção pendentes.</li>
+            <li>Se só a Pós for feita e a Pré não, o vídeo tende a sair desorganizado — use a barra como prova real.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- ===================== LAB 03 — DESIGN / CONTRASTE ===================== -->
+    <article class="lab" id="lab03" data-categoria="design acess">
+      <div class="lab-head">
+        <span class="lab-num rosa">LAB 03</span>
+        <h2>Validador de contraste WCAG</h2>
+        <span class="categoria">Design • Acessibilidade</span>
+      </div>
+      <p class="desc">Escolha cores de texto e fundo e veja em tempo real se o contraste atende as diretrizes WCAG (4.5:1 para texto normal). A apostila exige acessibilidade com "alto contraste".</p>
+      <div class="lab-actions">
+        <button type="button" onclick="togglePreview('lab03')">🧪 Preview</button>
+        <button type="button" onclick="mostrarCodigo('lab03')">📄 Ver Código</button>
+        <button type="button" onclick="copiarLab('lab03')">📋 Copiar</button>
+        <button type="button" onclick="abrirOneCompiler('lab03')">▶️ OneCompiler</button>
+        <button type="button" onclick="baixarLab('lab03')">⬇️ Baixar</button>
+      </div>
+      <div class="code-box" id="code-lab03">
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="pt-BR"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;Validador de contraste WCAG&lt;/title&gt;
+  &lt;style&gt;
+body{font-family:Segoe UI,sans-serif;padding:20px;background:#f8fafc;color:#0f172a;max-width:800px;margin:0 auto}h2{font-size:1.1rem;color:#7c3aed;margin-bottom:14px}.controles{background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}.controles label{display:block;font-size:.8rem;font-weight:700;margin-bottom:4px}.controles input[type=color]{width:100%;height:44px;border:1px solid #cbd5e1;border-radius:6px;cursor:pointer}.amostra{padding:24px;border-radius:10px;text-align:center;margin-bottom:14px;transition:.2s}.amostra h3{font-size:1.4rem;margin-bottom:6px}.amostra p{font-size:.95rem;margin:0}.resultado{background:#fff;border:2px solid #cbd5e1;border-radius:8px;padding:14px;font-size:.86rem;line-height:1.6}.resultado.ok{border-color:#10b981;background:#f0fdf4;color:#166534}.resultado.no{border-color:#dc2626;background:#fef2f2;color:#991b1b}.resultado .ratio{font-size:1.4rem;font-weight:900;display:block;margin-bottom:6px}.resultado .nivel{display:inline-block;padding:2px 8px;border-radius:4px;font-size:.72rem;font-weight:800;margin-right:6px;margin-top:4px}.nivel.AA{background:#dcfce7;color:#166534}.nivel.AAA{background:#15803d;color:#fff}.nivel.FALHA{background:#fee2e2;color:#991b1b}
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h2&gt;🎨 Validador de contraste WCAG&lt;/h2&gt;
+&lt;div class="controles"&gt;&lt;div&gt;&lt;label&gt;Cor do texto:&lt;/label&gt;&lt;input type="color" id="txt" value="#333333"&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;Cor do fundo:&lt;/label&gt;&lt;input type="color" id="bg" value="#ffffff"&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class="amostra" id="amostra"&gt;&lt;h3 id="amTitulo"&gt;Exemplo de texto&lt;/h3&gt;&lt;p id="amTexto"&gt;Este é o texto que será avaliado para contraste.&lt;/p&gt;&lt;/div&gt;
+&lt;div class="resultado" id="result"&gt;&lt;/div&gt;
+&lt;script&gt;
+function luminancia(r,g,b){var a=[r,g,b].map(function(v){v/=255;return v&lt;=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);});return 0.2126*a[0]+0.7152*a[1]+0.0722*a[2];}function hexToRgb(hex){var h=hex.replace("#","");return [parseInt(h.substring(0,2),16),parseInt(h.substring(2,4),16),parseInt(h.substring(4,6),16)];}function calcular(){var txt=document.getElementById("txt").value;var bg=document.getElementById("bg").value;var am=document.getElementById("amostra");am.style.background=bg;am.style.color=txt;var c1=luminancia.apply(null,hexToRgb(bg));var c2=luminancia.apply(null,hexToRgb(txt));var razao=(Math.max(c1,c2)+0.05)/(Math.min(c1,c2)+0.05);var r=document.getElementById("result");r.className="resultado";if(razao&gt;=7){r.classList.add("ok");r.innerHTML="&lt;span class='ratio'&gt;"+razao.toFixed(2)+":1&lt;/span&gt;✅ Excelente! Atende &lt;span class='nivel AAA'&gt;AAA&lt;/span&gt; (contraste mínimo de 7:1).";}else if(razao&gt;=4.5){r.classList.add("ok");r.innerHTML="&lt;span class='ratio'&gt;"+razao.toFixed(2)+":1&lt;/span&gt;✅ Atende WCAG &lt;span class='nivel AA'&gt;AA&lt;/span&gt; (mínimo 4.5:1 para texto normal).";}else if(razao&gt;=3){r.innerHTML="&lt;span class='ratio'&gt;"+razao.toFixed(2)+":1&lt;/span&gt;⚠️ Atende apenas AA para textos grandes (mínimo 3:1). Falha para texto pequeno.";}else{r.classList.add("no");r.innerHTML="&lt;span class='ratio'&gt;"+razao.toFixed(2)+":1&lt;/span&gt;❌ &lt;span class='nivel FALHA'&gt;FALHA&lt;/span&gt; Contraste insuficiente. Recomendado 4.5:1 para texto normal.";}}document.getElementById("txt").addEventListener("input",calcular);document.getElementById("bg").addEventListener("input",calcular);calcular();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+      </div>
+      <div class="preview-frame" id="frame-lab03"><iframe title="Preview LAB 03"></iframe></div>
+      <div class="conceitos">
+        <h4>📘 Conceitos Demonstrados</h4>
+        <ul>
+          <li>A apostila exige <strong>"uso de cores de alto contraste"</strong> e cita WCAG como referência.</li>
+          <li>Contraste AA (4.5:1) é o mínimo legal para texto normal; AAA (7:1) é o ideal para leitura confortável.</li>
+          <li>Fórmula: usa <strong>luminância relativa</strong> — as cores são ponderadas pelo olho humano, com verde e vermelho pesando mais que azul.</li>
+        </ul>
+        <div class="observar">
+          <h5>🔍 O que Observar no Preview</h5>
+          <ul>
+            <li>Mude a cor do texto para cinza claro sobre branco e veja a nota cair para "FALHA".</li>
+            <li>Teste com vermelho sobre verde — o contraste baixo mostra por que isso é ruim em UI.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- ===================== LAB 04 — INFOGRÁFICO ===================== -->
+    <article class="lab" id="lab04" data-categoria="design">
+      <div class="lab-head">
+        <span class="lab-num rosa">LAB 04</span>
+        <h2>Infográfico interativo de dados</h2>
+        <span class="categoria">Design • Dados</span>
+      </div>
+      <p class="desc">Infográfico com gráfico de barras controlável. Mostra como transformar dados em representação visual clara — princípio do tópico "Design Gráfico e Infográficos" da apostila.</p>
+      <div class="lab-actions">
+        <button type="button" onclick="togglePreview('lab04')">🧪 Preview</button>
+        <button type="button" onclick="mostrarCodigo('lab04')">📄 Ver Código</button>
+        <button type="button" onclick="copiarLab('lab04')">📋 Copiar</button>
+        <button type="button" onclick="abrirOneCompiler('lab04')">▶️ OneCompiler</button>
+        <button type="button" onclick="baixarLab('lab04')">⬇️ Baixar</button>
+      </div>
+      <div class="code-box" id="code-lab04">
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="pt-BR"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;Infográfico interativo de dados&lt;/title&gt;
+  &lt;style&gt;
+body{font-family:Segoe UI,sans-serif;padding:20px;background:#f8fafc;color:#0f172a;max-width:820px;margin:0 auto}h2{font-size:1.1rem;color:#7c3aed;margin-bottom:4px}.subtitulo{font-size:.82rem;color:#64748b;margin-bottom:16px}.controles{background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:14px;margin-bottom:16px;display:grid;gap:10px}.controle{display:grid;grid-template-columns:160px 1fr 50px;gap:10px;align-items:center;font-size:.82rem}.controle label{font-weight:700;color:#475569}.controle input[type=range]{width:100%}.controle .valor{font-weight:800;color:#7c3aed;text-align:right;font-size:.9rem}.grafico{background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:16px;min-height:220px;display:flex;flex-direction:column;gap:10px}.barra-linha{display:flex;align-items:center;gap:10px;font-size:.82rem}.barra-linha .rotulo{min-width:120px;font-weight:700;color:#334155}.barra-track{flex:1;height:26px;background:#e2e8f0;border-radius:6px;overflow:hidden;position:relative}.barra-fill{height:100%;background:linear-gradient(90deg,#7c3aed,#a855f7);display:flex;align-items:center;padding-left:8px;color:#fff;font-weight:700;font-size:.78rem;transition:width .3s ease;min-width:34px}.legenda{margin-top:12px;font-size:.76rem;color:#64748b;text-align:center}
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h2&gt;📊 Infográfico interativo de dados&lt;/h2&gt;
+&lt;p class="subtitulo"&gt;Ajuste os valores para ver o gráfico se atualizar em tempo real — pratique a escolha do tipo de gráfico (barras) para comparação de categorias.&lt;/p&gt;
+&lt;div class="controles"&gt;&lt;div class="controle"&gt;&lt;label&gt;🎥 Vídeo&lt;/label&gt;&lt;input type="range" min="0" max="100" value="80" data-key="video"&gt;&lt;span class="valor"&gt;80%&lt;/span&gt;&lt;/div&gt;&lt;div class="controle"&gt;&lt;label&gt;🎙️ Podcast&lt;/label&gt;&lt;input type="range" min="0" max="100" value="45" data-key="podcast"&gt;&lt;span class="valor"&gt;45%&lt;/span&gt;&lt;/div&gt;&lt;div class="controle"&gt;&lt;label&gt;📄 Infográfico&lt;/label&gt;&lt;input type="range" min="0" max="100" value="65" data-key="info"&gt;&lt;span class="valor"&gt;65%&lt;/span&gt;&lt;/div&gt;&lt;div class="controle"&gt;&lt;label&gt;🎨 Imagem Estática&lt;/label&gt;&lt;input type="range" min="0" max="100" value="35" data-key="imagem"&gt;&lt;span class="valor"&gt;35%&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class="grafico" id="grafico"&gt;&lt;/div&gt;
+&lt;p class="legenda"&gt;Dados fictícios de engajamento por formato multimídia.&lt;/p&gt;
+&lt;script&gt;
+var config=[{k:"video",r:"🎥 Vídeo"},{k:"podcast",r:"🎙️ Podcast"},{k:"info",r:"📄 Infográfico"},{k:"imagem",r:"🎨 Imagem Estática"}];function atualizarTudo(){var g=document.getElementById("grafico");g.innerHTML="";config.forEach(function(cfg){var range=document.querySelector('[data-key="'+cfg.k+'"]');var val=parseInt(range.value,10);var linha=document.createElement("div");linha.className="barra-linha";linha.innerHTML='&lt;div class="rotulo"&gt;'+cfg.r+'&lt;/div&gt;&lt;div class="barra-track"&gt;&lt;div class="barra-fill" style="width:'+val+'%"&gt;'+val+'%&lt;/div&gt;&lt;/div&gt;';g.appendChild(linha);var cont=range.parentNode.querySelector(".valor");cont.textContent=val+"%";});}document.querySelectorAll('input[type=range]').forEach(function(r){r.addEventListener("input",atualizarTudo);});atualizarTudo();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+      </div>
+      <div class="preview-frame" id="frame-lab04"><iframe title="Preview LAB 04"></iframe></div>
+      <div class="conceitos">
+        <h4>📘 Conceitos Demonstrados</h4>
+        <ul>
+          <li>Um infográfico bem feito <strong>transforma dados em comparação visual imediata</strong> — não em texto corrido.</li>
+          <li>Gráfico de barras é a escolha correta para comparar categorias — gráfico de pizza não serve para isso.</li>
+          <li>A apostila chama atenção para <strong>hierarquia visual</strong>: rótulos claros, escala e legenda sempre visíveis.</li>
+        </ul>
+        <div class="observar">
+          <h5>🔍 O que Observar no Preview</h5>
+          <ul>
+            <li>Mova cada controle e veja a barra acompanhar em tempo real.</li>
+            <li>Repare que a legenda fica sempre no rodapé — sem ela, o gráfico “não diz nada” ao leitor.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- ===================== LAB 05 — MIXER DE ÁUDIO ===================== -->
+    <article class="lab" id="lab05" data-categoria="audio">
+      <div class="lab-head">
+        <span class="lab-num laranja">LAB 05</span>
+        <h2>Mixer de áudio com ducking automático</h2>
+        <span class="categoria">Áudio</span>
+      </div>
+      <p class="desc">Simulação dos controles de voz e trilha sonora. Ativa o <em>audio ducking</em> e vê a trilha abaixar automaticamente quando a voz começa. Prática do tópico "Áudio e Podcasts".</p>
+      <div class="lab-actions">
+        <button type="button" onclick="togglePreview('lab05')">🧪 Preview</button>
+        <button type="button" onclick="mostrarCodigo('lab05')">📄 Ver Código</button>
+        <button type="button" onclick="copiarLab('lab05')">📋 Copiar</button>
+        <button type="button" onclick="abrirOneCompiler('lab05')">▶️ OneCompiler</button>
+        <button type="button" onclick="baixarLab('lab05')">⬇️ Baixar</button>
+      </div>
+      <div class="code-box" id="code-lab05">
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="pt-BR"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;Mixer de áudio com ducking automático&lt;/title&gt;
+  &lt;style&gt;
+body{font-family:Segoe UI,sans-serif;padding:20px;background:#f8fafc;color:#0f172a;max-width:800px;margin:0 auto}h2{font-size:1.1rem;color:#ea580c;margin-bottom:14px}.mixer{background:#0f172a;border-radius:12px;padding:20px;color:#e2e8f0;margin-bottom:14px}.canal{display:grid;grid-template-columns:100px 1fr 60px;gap:12px;align-items:center;margin-bottom:16px}.canal label{font-size:.82rem;font-weight:700}.canal .nivel{font-size:.78rem;color:#94a3b8;text-align:right;font-family:monospace}.meter{height:16px;background:#1e293b;border-radius:4px;overflow:hidden;position:relative}.meter-fill{height:100%;transition:width .15s linear;border-radius:4px}.voz .meter-fill{background:linear-gradient(90deg,#10b981,#34d399)}.trilha .meter-fill{background:linear-gradient(90deg,#ea580c,#f59e0b)}.controles-voz{background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:14px;margin-bottom:10px}.controles-voz label{font-size:.82rem;font-weight:700;color:#475569;display:block;margin-bottom:6px}.controles-voz input{width:100%}.ducking-info{background:#fef3c7;border-left:4px solid #f59e0b;border-radius:6px;padding:10px 14px;font-size:.82rem;color:#78350f;margin-top:10px}.ducking-ativo{background:#dcfce7;border-left-color:#10b981;color:#166534}
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h2&gt;🎙️ Mixer de áudio com ducking&lt;/h2&gt;
+&lt;div class="mixer"&gt;
+  &lt;div class="canal voz"&gt;&lt;label&gt;🎤 Voz&lt;/label&gt;&lt;div class="meter"&gt;&lt;div class="meter-fill" id="meterVoz" style="width:0%"&gt;&lt;/div&gt;&lt;/div&gt;&lt;span class="nivel" id="lvlVoz"&gt;0 dB&lt;/span&gt;&lt;/div&gt;
+  &lt;div class="canal trilha"&gt;&lt;label&gt;🎵 Trilha&lt;/label&gt;&lt;div class="meter"&gt;&lt;div class="meter-fill" id="meterTrilha" style="width:40%"&gt;&lt;/div&gt;&lt;/div&gt;&lt;span class="nivel" id="lvlTrilha"&gt;-6 dB&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="controles-voz"&gt;
+  &lt;label&gt;Nível da voz: &lt;span id="vozTxt"&gt;30%&lt;/span&gt;&lt;/label&gt;
+  &lt;input type="range" id="vozSlider" min="0" max="100" value="30"&gt;
+  &lt;label style="margin-top:10px;"&gt;Nível da trilha (manual): &lt;span id="trilhaTxt"&gt;40%&lt;/span&gt;&lt;/label&gt;
+  &lt;input type="range" id="trilhaSlider" min="0" max="100" value="40"&gt;
+  &lt;label style="margin-top:10px;display:flex;align-items:center;gap:8px;"&gt;&lt;input type="checkbox" id="chkDucking" checked&gt; Ativar audio ducking automático&lt;/label&gt;
+&lt;/div&gt;
+&lt;div class="ducking-info" id="duckInfo"&gt;🎧 Ducking ativo: a trilha abaixa automaticamente quando a voz sobe acima de 50%.&lt;/div&gt;
+&lt;script&gt;
+var voz=document.getElementById("vozSlider"),trilha=document.getElementById("trilhaSlider"),chk=document.getElementById("chkDucking");function atualizar(){var v=parseInt(voz.value,10),t=parseInt(trilha.value,10);var duck=chk.checked;var trilhaFinal=t;if(duck&amp;&amp;v&gt;50){trilhaFinal=Math.max(0,t-30);}document.getElementById("meterVoz").style.width=v+"%";document.getElementById("meterTrilha").style.width=trilhaFinal+"%";document.getElementById("lvlVoz").textContent=Math.round(v/3-30)+" dB";document.getElementById("lvlTrilha").textContent=Math.round(trilhaFinal/3-30)+" dB";document.getElementById("vozTxt").textContent=v+"%";document.getElementById("trilhaTxt").textContent=t+"%";var info=document.getElementById("duckInfo");if(duck&amp;&amp;v&gt;50){info.textContent="🎧 Ducking ATIVO: trilha reduzida automaticamente para "+trilhaFinal+"% enquanto a voz está em "+v+"%.";info.classList.add("ducking-ativo");}else{var msg=duck?"🎧 Ducking ativo: a trilha abaixa quando a voz passar de 50%.":"⚠️ Ducking desativado: trilha no volume manual, pode competir com a voz.";info.textContent=msg;info.classList.remove("ducking-ativo");}}voz.addEventListener("input",atualizar);trilha.addEventListener("input",atualizar);chk.addEventListener("change",atualizar);atualizar();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+      </div>
+      <div class="preview-frame" id="frame-lab05"><iframe title="Preview LAB 05"></iframe></div>
+      <div class="conceitos">
+        <h4>📘 Conceitos Demonstrados</h4>
+        <ul>
+          <li><strong>Audio ducking</strong> é a técnica de abaixar a trilha sonora automaticamente quando a voz começa, mantendo o diálogo inteligível.</li>
+          <li>Equilíbrio de níveis é um dos pontos da pós-produção da apostila: mixar voz, trilha e efeitos sem competir entre si.</li>
+          <li>Um podcast com trilha alta e voz baixa é rejeitado pelo ouvinte nos primeiros 30 segundos.</li>
+        </ul>
+        <div class="observar">
+          <h5>🔍 O que Observar no Preview</h5>
+          <ul>
+            <li>Aumente a voz acima de 50% e veja a trilha abaixar sozinha (efeito do ducking).</li>
+            <li>Desative o ducking e observe que a trilha fica fixa no volume manual — som fica "brigando".</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- ===================== LAB 06 — ANIMAÇÃO CSS ===================== -->
+    <article class="lab" id="lab06" data-categoria="anim">
+      <div class="lab-head">
+        <span class="lab-num azul">LAB 06</span>
+        <h2>Estúdio de animação CSS</h2>
+        <span class="categoria">Animação</span>
+      </div>
+      <p class="desc">Simulador das técnicas de animação (2D, 3D, interpolação). Aluno escolhe o tipo de movimento e vê o personagem animar em tempo real — praticando a diferença entre as técnicas descritas na apostila.</p>
+      <div class="lab-actions">
+        <button type="button" onclick="togglePreview('lab06')">🧪 Preview</button>
+        <button type="button" onclick="mostrarCodigo('lab06')">📄 Ver Código</button>
+        <button type="button" onclick="copiarLab('lab06')">📋 Copiar</button>
+        <button type="button" onclick="abrirOneCompiler('lab06')">▶️ OneCompiler</button>
+        <button type="button" onclick="baixarLab('lab06')">⬇️ Baixar</button>
+      </div>
+      <div class="code-box" id="code-lab06">
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="pt-BR"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;Estúdio de animação CSS&lt;/title&gt;
+  &lt;style&gt;
+body{font-family:Segoe UI,sans-serif;padding:20px;background:#f8fafc;color:#0f172a;max-width:800px;margin:0 auto}h2{font-size:1.1rem;color:#0284c7;margin-bottom:14px}.palco{background:linear-gradient(135deg,#0f172a,#1e293b);height:280px;border-radius:12px;position:relative;overflow:hidden;margin-bottom:14px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:30px}.personagem{width:80px;height:80px;background:linear-gradient(135deg,#a855f7,#ec4899);border-radius:50%;position:relative;box-shadow:0 0 20px rgba(168,85,247,.5)}.personagem::before{content:"😊";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:36px}.controles{background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:14px;margin-bottom:10px}.controles h4{font-size:.85rem;margin-bottom:10px;color:#0f172a}.btn-anim{background:#f8fafc;border:1px solid #cbd5e1;color:#475569;padding:8px 14px;border-radius:6px;font-size:.8rem;font-weight:700;cursor:pointer;margin:4px;transition:.2s;font-family:inherit}.btn-anim:hover{background:#0284c7;color:#fff;border-color:#0284c7}.btn-anim.ativo{background:#0284c7;color:#fff;border-color:#0284c7}.info{background:#e0f2fe;border-left:4px solid #0284c7;border-radius:6px;padding:10px 14px;font-size:.82rem;color:#0369a1;line-height:1.6;min-height:60px}@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-120px)}}@keyframes spin{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-20px)}75%{transform:translateX(20px)}}@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.4)}}@keyframes float{0%,100%{transform:translateY(0) translateX(0)}25%{transform:translateY(-30px) translateX(-40px)}75%{transform:translateY(30px) translateX(40px)}}
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h2&gt;✨ Estúdio de animação CSS&lt;/h2&gt;
+&lt;div class="palco"&gt;&lt;div class="personagem" id="personagem"&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class="controles"&gt;
+  &lt;h4&gt;Escolha a técnica de animação:&lt;/h4&gt;
+  &lt;button class="btn-anim" onclick="aplicar('bounce',this)"&gt;🏀 Quicar (bounce)&lt;/button&gt;
+  &lt;button class="btn-anim" onclick="aplicar('spin',this)"&gt;🌀 Girar (spin)&lt;/button&gt;
+  &lt;button class="btn-anim" onclick="aplicar('shake',this)"&gt;💥 Tremer (shake)&lt;/button&gt;
+  &lt;button class="btn-anim" onclick="aplicar('pulse',this)"&gt;💓 Pulsar (pulse)&lt;/button&gt;
+  &lt;button class="btn-anim" onclick="aplicar('float',this)"&gt;🎈 Flutuar (float)&lt;/button&gt;
+  &lt;button class="btn-anim" onclick="aplicar('none',this)"&gt;⏹️ Parar&lt;/button&gt;
+&lt;/div&gt;
+&lt;div class="info" id="info"&gt;Escolha uma técnica no painel. Cada uma corresponde a um tipo diferente de movimento (interpolação, quadro-a-quadro, transição).&lt;/div&gt;
+&lt;script&gt;
+function aplicar(tipo,btn){var p=document.getElementById("personagem");p.style.animation="";if(tipo!=="none"){void p.offsetWidth;p.style.animation=tipo+" 1s ease-in-out infinite";}document.querySelectorAll(".btn-anim").forEach(function(b){b.classList.remove("ativo");});if(btn)btn.classList.add("ativo");var info=document.getElementById("info");var textos={bounce:"🏀 Bounce: interpolação no eixo Y, pé no chão sempre voltando. Usada em ícones e emojis de ‘pular’.",spin:"🌀 Spin: rotação contínua. Comum em ícones de carregamento e personagens (moeda girando).",shake:"💥 Shake: translação lateral rápida. Usado para erros e alertas.",pulse:"💓 Pulse: escala oscilando. Perfeito para ‘foco’ em botões e badges de notificação.",float:"🎈 Float: deslocamento em 8. Simula personagens flutuando ou nuvens em movimento.",none:"Animação parada. Use como referência de estado inicial."};info.textContent=textos[tipo]||textos.none;}
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+      </div>
+      <div class="preview-frame" id="frame-lab06"><iframe title="Preview LAB 06"></iframe></div>
+      <div class="conceitos">
+        <h4>📘 Conceitos Demonstrados</h4>
+        <ul>
+          <li>A apostila distingue <strong>animação 2D, 3D e motion graphics</strong> — cada uma com uso diferente.</li>
+          <li><strong>Interpolação</strong> (transform no CSS) cria movimento fluido entre dois estados — o que difere do quadro a quadro.</li>
+          <li>Animação bem feita é sutil e comunica — animação exagerada distrai e reduz conversão.</li>
+        </ul>
+        <div class="observar">
+          <h5>🔍 O que Observar no Preview</h5>
+          <ul>
+            <li>Clique em cada botão para ver a mesma forma de animação usada em contextos diferentes.</li>
+            <li>Observe o texto abaixo do palco: ele explica em que tipo de conteúdo cada movimento aparece.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- ===================== LAB 07 — ACESSIBILIDADE ===================== -->
+    <article class="lab" id="lab07" data-categoria="acess video">
+      <div class="lab-head">
+        <span class="lab-num verde">LAB 07</span>
+        <h2>Auditor de acessibilidade multimídia</h2>
+        <span class="categoria">Acessibilidade</span>
+      </div>
+      <p class="desc">Checklist de acessibilidade inspirado nas diretrizes WCAG citadas na apostila. Marque o que a mídia já tem e veja o "score de acessibilidade" — o oposto do medidor habitual.</p>
+      <div class="lab-actions">
+        <button type="button" onclick="togglePreview('lab07')">🧪 Preview</button>
+        <button type="button" onclick="mostrarCodigo('lab07')">📄 Ver Código</button>
+        <button type="button" onclick="copiarLab('lab07')">📋 Copiar</button>
+        <button type="button" onclick="abrirOneCompiler('lab07')">▶️ OneCompiler</button>
+        <button type="button" onclick="baixarLab('lab07')">⬇️ Baixar</button>
+      </div>
+      <div class="code-box" id="code-lab07">
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="pt-BR"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;Auditor de acessibilidade multimídia&lt;/title&gt;
+  &lt;style&gt;
+body{font-family:Segoe UI,sans-serif;padding:20px;background:#f8fafc;color:#0f172a;max-width:800px;margin:0 auto}h2{font-size:1.1rem;color:#10b981;margin-bottom:14px}.painel{background:#fff;border:2px solid #cbd5e1;border-radius:10px;padding:16px;margin-bottom:14px}.score-grande{text-align:center;margin-bottom:14px;padding:16px;background:#f0fdf4;border-radius:8px}.score-numero{font-size:3rem;font-weight:900;color:#10b981;line-height:1}.score-label{font-size:.85rem;color:#166534;font-weight:700;margin-top:4px}.barra-preenchida{height:10px;background:#e2e8f0;border-radius:20px;overflow:hidden;margin-top:10px}.barra-preenchida div{height:100%;background:linear-gradient(90deg,#10b981,#34d399);width:0;transition:width .3s}.item{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-bottom:1px solid #f1f5f9;cursor:pointer;font-size:.88rem;color:#334155;transition:.15s}.item:last-child{border-bottom:none}.item:hover{background:#f0fdf4}.item input{margin-top:3px;cursor:pointer;flex-shrink:0}.item .severidade{margin-left:auto;font-size:.68rem;font-weight:800;padding:2px 8px;border-radius:4px;flex-shrink:0}.sev-alta{background:#fee2e2;color:#991b1b}.sev-media{background:#fed7aa;color:#9a3412}.sev-baixa{background:#dcfce7;color:#166534}.aviso{background:#fef3c7;border-left:4px solid #f59e0b;padding:10px 14px;border-radius:6px;font-size:.8rem;color:#78350f;margin-top:10px}
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h2&gt;♿ Auditor de acessibilidade multimídia&lt;/h2&gt;
+&lt;div class="painel"&gt;
+  &lt;div class="score-grande"&gt;
+    &lt;div class="score-numero" id="scoreNum"&gt;0%&lt;/div&gt;
+    &lt;div class="score-label" id="scoreLabel"&gt;Acessibilidade em 0 de 12 itens&lt;/div&gt;
+    &lt;div class="barra-preenchida"&gt;&lt;div id="barraFill"&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="item"&gt;&lt;input type="checkbox" class="item-audit"&gt; Legendas sincronizadas no vídeo para surdos &lt;span class="severidade sev-alta"&gt;ALTA&lt;/span&gt;&lt;/div&gt;
+  &lt;div class="item"&gt;&lt;input type="checkbox" class="item-audit"&gt; Audiodescrição para cegos &lt;span class="severidade sev-alta"&gt;ALTA&lt;/span&gt;&lt;/div&gt;
+  &lt;div class="item"&gt;&lt;input type="checkbox" class="item-audit"&gt; Transcrição textual completa do podcast &lt;span class="severidade sev-alta"&gt;ALTA&lt;/span&gt;&lt;/div&gt;
+  &lt;div class="item"&gt;&lt;input type="checkbox" class="item-audit"&gt; Atributo alt descritivo em todas as imagens informativas &lt;span class="severidade sev-alta"&gt;ALTA&lt;/span&gt;&lt;/div&gt;
+  &lt;div class="item"&gt;&lt;input type="checkbox" class="item-audit"&gt; Contraste mínimo de 4.5:1 entre texto e fundo &lt;span class="severidade sev-alta"&gt;ALTA&lt;/span&gt;&lt;/div&gt;
+  &lt;div class="item"&gt;&lt;input type="checkbox" class="item-audit"&gt; Navegação por teclado (tab, enter, esc) &lt;span class="severidade sev-media"&gt;MÉDIA&lt;/span&gt;&lt;/div&gt;
+  &lt;div class="item"&gt;&lt;input type="checkbox" class="item-audit"&gt; Texto redimensionável até 200% sem quebrar o layout &lt;span class="severidade sev-media"&gt;MÉDIA&lt;/span&gt;&lt;/div&gt;
+  &lt;div class="item"&gt;&lt;input type="checkbox" class="item-audit"&gt; Indicador de foco visível em links e botões &lt;span class="severidade sev-media"&gt;MÉDIA&lt;/span&gt;&lt;/div&gt;
+  &lt;div class="item"&gt;&lt;input type="checkbox" class="item-audit"&gt; Estrutura semântica (h1, h2, nav, main) &lt;span class="severidade sev-media"&gt;MÉDIA&lt;/span&gt;&lt;/div&gt;
+  &lt;div class="item"&gt;&lt;input type="checkbox" class="item-audit"&gt; Compatível com leitores de tela (NVDA, JAWS) &lt;span class="severidade sev-media"&gt;MÉDIA&lt;/span&gt;&lt;/div&gt;
+  &lt;div class="item"&gt;&lt;input type="checkbox" class="item-audit"&gt; Avisos não dependem só de cor (ícone + texto juntos) &lt;span class="severidade sev-baixa"&gt;BAIXA&lt;/span&gt;&lt;/div&gt;
+  &lt;div class="item"&gt;&lt;input type="checkbox" class="item-audit"&gt; Idioma da página declarado (lang) &lt;span class="severidade sev-baixa"&gt;BAIXA&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="aviso"&gt;⚠️ Itens de severidade ALTA são obrigatórios pela WCAG nível A/AA. Sem eles, seu conteúdo exclui parte do público e pode ser penalizado por regulação.&lt;/div&gt;
+&lt;script&gt;
+var itens=document.querySelectorAll(".item-audit");function atualizarScore(){var marcados=0;itens.forEach(function(i){if(i.checked)marcados++;});var total=itens.length;var pct=Math.round((marcados/total)*100);document.getElementById("scoreNum").textContent=pct+"%";document.getElementById("scoreLabel").textContent="Acessibilidade em "+marcados+" de "+total+" itens";document.getElementById("barraFill").style.width=pct+"%";var num=document.getElementById("scoreNum");if(pct&gt;=90){num.style.color="#15803d";}else if(pct&gt;=70){num.style.color="#0284c7";}else if(pct&gt;=50){num.style.color="#f59e0b";}else{num.style.color="#dc2626";}}itens.forEach(function(i){i.addEventListener("change",atualizarScore);});atualizarScore();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+      </div>
+      <div class="preview-frame" id="frame-lab07"><iframe title="Preview LAB 07"></iframe></div>
+      <div class="conceitos">
+        <h4>📘 Conceitos Demonstrados</h4>
+        <ul>
+          <li>A apostila cita <strong>WCAG</strong> como referência: diretrizes de acessibilidade que cobrem adaptação de conteúdo, legendas, transcrições e alto contraste.</li>
+          <li>Itens de <strong>severidade alta</strong> são obrigatórios (nível A/AA): legendas, transcrições, alt descritivo e contraste mínimo.</li>
+          <li>Acessibilidade também melhora o SEO: o Google indexa legendas, alt e transcrições.</li>
+        </ul>
+        <div class="observar">
+          <h5>🔍 O que Observar no Preview</h5>
+          <ul>
+            <li>Marque só os itens de severidade baixa e note que o score fica em 17% — os itens críticos ainda estão faltando.</li>
+            <li>Quando o score passa de 90%, o número fica verde — aí sim, o conteúdo está pronto para todos os públicos.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- ===================== LAB 08 — CALCULADORA DE MÉTRICAS ===================== -->
+    <article class="lab" id="lab08" data-categoria="metrica">
+      <div class="lab-head">
+        <span class="lab-num rosa">LAB 08</span>
+        <h2>Calculadora de métricas multimídia</h2>
+        <span class="categoria">Métricas</span>
+      </div>
+      <p class="desc">Calcule CTR, Taxa de Conversão, Taxa de Conclusão e Engajamento a partir de dados brutos. Ajuda a entender como cada métrica de desempenho citada na apostila é calculada.</p>
+      <div class="lab-actions">
+        <button type="button" onclick="togglePreview('lab08')">🧪 Preview</button>
+        <button type="button" onclick="mostrarCodigo('lab08')">📄 Ver Código</button>
+        <button type="button" onclick="copiarLab('lab08')">📋 Copiar</button>
+        <button type="button" onclick="abrirOneCompiler('lab08')">▶️ OneCompiler</button>
+        <button type="button" onclick="baixarLab('lab08')">⬇️ Baixar</button>
+      </div>
+      <div class="code-box" id="code-lab08">
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="pt-BR"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;Calculadora de métricas multimídia&lt;/title&gt;
+  &lt;style&gt;
+body{font-family:Segoe UI,sans-serif;padding:20px;background:#f8fafc;color:#0f172a;max-width:850px;margin:0 auto}h2{font-size:1.1rem;color:#ec4899;margin-bottom:14px}.grupo{background:#fff;border:1px solid #cbd5e1;border-left:5px solid #ec4899;border-radius:8px;padding:14px;margin-bottom:12px}.grupo h4{font-size:.9rem;color:#be185d;margin:0 0 10px}.grupo label{display:block;font-size:.76rem;font-weight:700;color:#64748b;margin-top:8px;margin-bottom:3px;text-transform:uppercase}.grupo input{width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:6px;font-size:.9rem;font-family:inherit}.grupo input:focus{outline:none;border-color:#ec4899}.resultados{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:14px}.card-met{background:#0f172a;border-radius:10px;padding:16px;text-align:center;color:#fff}.card-met .valor{font-size:1.8rem;font-weight:900;margin-bottom:4px;color:#f472b6}.card-met .label{font-size:.72rem;text-transform:uppercase;font-weight:700;letter-spacing:.5px;color:#cbd5e1;opacity:.85}.card-met .formula{font-size:.68rem;color:#94a3b8;font-family:'Courier New',monospace;margin-top:6px;padding-top:6px;border-top:1px solid #334155}.interpretacao{background:#fdf2f8;border-left:4px solid #ec4899;padding:12px 16px;border-radius:6px;font-size:.85rem;color:#831843;margin-top:14px;line-height:1.6}
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h2&gt;📈 Calculadora de métricas multimídia&lt;/h2&gt;
+&lt;div class="grupo"&gt;&lt;h4&gt;📊 Dados brutos do vídeo/conteúdo&lt;/h4&gt;&lt;label&gt;Impressões (quantas vezes apareceu na busca)&lt;/label&gt;&lt;input type="number" id="impressoes" value="10000"&gt;&lt;label&gt;Cliques recebidos&lt;/label&gt;&lt;input type="number" id="cliques" value="380"&gt;&lt;label&gt;Visualizações completas (até o final)&lt;/label&gt;&lt;input type="number" id="completas" value="1200"&gt;&lt;label&gt;Total de visualizações iniciadas&lt;/label&gt;&lt;input type="number" id="views" value="3000"&gt;&lt;label&gt;Conversões realizadas&lt;/label&gt;&lt;input type="number" id="conversoes" value="42"&gt;&lt;label&gt;Compartilhamentos&lt;/label&gt;&lt;input type="number" id="compart" value="156"&gt;&lt;/div&gt;
+&lt;div class="resultados"&gt;
+  &lt;div class="card-met"&gt;&lt;div class="valor" id="ctr"&gt;0%&lt;/div&gt;&lt;div class="label"&gt;🎯 CTR&lt;/div&gt;&lt;div class="formula"&gt;cliques/impressões&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="card-met"&gt;&lt;div class="valor" id="txConclusao"&gt;0%&lt;/div&gt;&lt;div class="label"&gt;📺 Conclusão&lt;/div&gt;&lt;div class="formula"&gt;completas/views&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="card-met"&gt;&lt;div class="valor" id="txConv"&gt;0%&lt;/div&gt;&lt;div class="label"&gt;💰 Conversão&lt;/div&gt;&lt;div class="formula"&gt;conversões/cliques&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="card-met"&gt;&lt;div class="valor" id="txEngaj"&gt;0%&lt;/div&gt;&lt;div class="label"&gt;❤️ Engajamento&lt;/div&gt;&lt;div class="formula"&gt;compartilh./views&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="interpretacao" id="interpretacao"&gt;Preencha os campos e veja a interpretação automática abaixo.&lt;/div&gt;
+&lt;script&gt;
+function calc(){var imp=parseFloat(document.getElementById("impressoes").value)||1;var cli=parseFloat(document.getElementById("cliques").value)||0;var comp=parseFloat(document.getElementById("completas").value)||0;var vw=parseFloat(document.getElementById("views").value)||1;var conv=parseFloat(document.getElementById("conversoes").value)||0;var compa=parseFloat(document.getElementById("compart").value)||0;var ctr=(cli/imp*100);var tconcl=(comp/vw*100);var tconv=(conv/cli*100);var teng=(compa/vw*100);document.getElementById("ctr").textContent=ctr.toFixed(2)+"%";document.getElementById("txConclusao").textContent=tconcl.toFixed(2)+"%";document.getElementById("txConv").textContent=tconv.toFixed(2)+"%";document.getElementById("txEngaj").textContent=teng.toFixed(2)+"%";var interp=document.getElementById("interpretacao");var msgs=[];if(ctr&lt;2){msgs.push("❌ CTR abaixo de 2%: título e miniatura precisam melhorar.");}else if(ctr&lt;5){msgs.push("⚖️ CTR entre 2% e 5%: razoável, teste variações de título.");}else{msgs.push("✅ CTR acima de 5%: título e miniatura estão atraindo bem.");}if(tconcl&lt;30){msgs.push("Conclusão baixa — o gancho do início não está sustentando a promessa.");}else if(tconcl&lt;60){msgs.push("Conclusão média — vídeo precisa ser mais direto ao ponto.");}else{msgs.push("Conclusão alta — conteúdo retém bem.");}if(tconv&lt;1){msgs.push("Conversão baixa — landing page ou CTA precisam ser revisados.");}else if(tconv&lt;3){msgs.push("Conversão razoável — teste variações de oferta.");}else{msgs.push("Conversão forte — a mensagem está alinhada ao público.");}interp.innerHTML=msgs.join("&lt;br&gt;");}["impressoes","cliques","completas","views","conversoes","compart"].forEach(function(id){document.getElementById(id).addEventListener("input",calc);});calc();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+      </div>
+      <div class="preview-frame" id="frame-lab08"><iframe title="Preview LAB 08"></iframe></div>
+      <div class="conceitos">
+        <h4>📘 Conceitos Demonstrados</h4>
+        <ul>
+          <li>Quatro métricas centrais da apostila: <strong>CTR, Taxa de Conclusão, Taxa de Conversão e Engajamento</strong>.</li>
+          <li>Cada métrica precisa ser calculada com a fórmula correta — cliques divididos por impressões, e não por visualizações.</li>
+          <li>A interpretação automática mostra como diagnóstico depende do contexto: 2% de CTR é fraco em blog, forte em anúncio de marca.</li>
+        </ul>
+        <div class="observar">
+          <h5>🔍 O que Observar no Preview</h5>
+          <ul>
+            <li>Altere os valores e veja as métricas recalcularem em tempo real.</li>
+            <li>Zere as conversões e note como o texto de interpretação muda para alerta.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- CTA FINAL -->
+    <div class="projeto-card">
+      <h2>🚀 Concluiu os Laboratórios?</h2>
+      <p>Volte ao Guia Rápido para revisar qualquer ponto ou avance para o Desafio Gamificado de 20 questões do Tema 05.</p>
+      <div class="botoes">
+        <a href="atividades.html" target="_blank">🎮 Abrir Desafio (20 Questões)</a>
+        <a href="tema05.html" target="_blank" class="sec">📚 Abrir Guia Rápido</a>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<div class="toast" id="toast">✅ Copiado!</div>
+
+<script>
+document.querySelectorAll('.filtro-btn').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    document.querySelectorAll('.filtro-btn').forEach(function(b){ b.classList.remove('active'); });
+    btn.classList.add('active');
+    var filtro = btn.dataset.filtro;
+    document.querySelectorAll('.lab').forEach(function(lab){
+      var cats = (lab.dataset.categoria || '').split(' ');
+      if(filtro === 'todos' || cats.indexOf(filtro) !== -1){
+        lab.style.display = '';
+      } else {
+        lab.style.display = 'none';
+      }
+    });
+  });
+});
+
+function pegarCodigo(labId){
+  var box = document.getElementById('code-' + labId);
+  if(!box) return null;
+  var pre = box.querySelector('pre');
+  if(!pre) return null;
+  return pre.textContent;
+}
+
+function mostrarCodigo(labId){
+  var box = document.getElementById('code-' + labId);
+  if(!box) return;
+  box.classList.toggle('show');
+}
+
+function decodificarEntidades(html){
+  var ta = document.createElement('textarea');
+  ta.innerHTML = html;
+  return ta.value;
+}
+
+function togglePreview(labId){
+  var frame = document.getElementById('frame-' + labId);
+  if(!frame) return;
+  var codigo = pegarCodigo(labId);
+  if(!codigo){ alert('Código do ' + labId + ' não encontrado.'); return; }
+  if(frame.classList.contains('show')){
+    frame.classList.remove('show');
+    return;
+  }
+  var codigoReal = decodificarEntidades(codigo);
+  var iframe = frame.querySelector('iframe');
+  iframe.srcdoc = codigoReal;
+  frame.classList.add('show');
+  frame.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+function copiarLab(labId){
+  var codigo = pegarCodigo(labId);
+  if(!codigo){ alert('Código do ' + labId + ' não encontrado.'); return; }
+  var codigoReal = decodificarEntidades(codigo);
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(codigoReal).then(function(){
+      mostrarToast('✅ Código do ' + labId + ' copiado!');
+    }).catch(function(){ fallbackCopy(codigoReal); });
+  } else {
+    fallbackCopy(codigoReal);
+  }
+}
+
+function fallbackCopy(texto){
+  var ta = document.createElement('textarea');
+  ta.value = texto;
+  document.body.appendChild(ta);
+  ta.select();
+  try{ document.execCommand('copy'); mostrarToast('✅ Código copiado!'); }
+  catch(e){ alert('Selecione o código manualmente.'); }
+  document.body.removeChild(ta);
+}
+
+function abrirOneCompiler(labId){
+  copiarLab(labId);
+  setTimeout(function(){
+    window.open('https://onecompiler.com/html', '_blank');
+  }, 400);
+}
+
+function baixarLab(labId){
+  var codigo = pegarCodigo(labId);
+  if(!codigo){ alert('Código do ' + labId + ' não encontrado.'); return; }
+  var codigoReal = decodificarEntidades(codigo);
+  var blob = new Blob([codigoReal], {type:'text/html;charset=utf-8'});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = labId + '.html';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  mostrarToast('⬇️ Download iniciado: ' + labId + '.html');
+}
+
+function mostrarToast(msg){
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(function(){ t.classList.remove('show'); }, 2500);
+}
+</script>
+</body>
+</html>

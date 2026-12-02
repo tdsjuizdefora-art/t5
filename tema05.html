@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📚 Tema 05 • Produção de Conteúdo Multimídia — Guia Rápido</title>
+<style>
+  :root{
+    --bg:#0b1220; --surface:#151f36; --surface-2:#1c2a44;
+    --primary:#a855f7; --primary-dark:#7c3aed; --accent:#f59e0b;
+    --blue:#38bdf8; --pink:#ec4899; --ok:#10b981; --no:#ef4444;
+    --text:#f8fafc; --text-muted:#cbd5e1; --border:#2a3854;
+    --radius:16px; --trans:all .2s ease;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+    background:radial-gradient(circle at 10% 12%,#2e1065 0%,var(--bg) 65%);
+    color:var(--text);min-height:100vh;line-height:1.6;padding:20px 14px 80px;}
+  .container{max-width:900px;margin:0 auto;}
+  .header{background:linear-gradient(135deg,#581c87 0%,#7c3aed 45%,#0284c7 100%);
+    border-radius:var(--radius);padding:28px 22px;text-align:center;
+    box-shadow:0 12px 35px rgba(0,0,0,.4);margin-bottom:18px;}
+  .header h1{font-size:clamp(1.3rem,3.5vw,1.7rem);font-weight:900;letter-spacing:-.5px;
+    color:#fff;margin-bottom:6px;}
+  .header h1 span{color:#fef08a;}
+  .header p{color:#f3e8ff;font-size:.9rem;max-width:680px;margin:0 auto;}
+  .header .aviso{margin-top:12px;font-size:.76rem;color:#fef08a;opacity:.9;}
+  .tabs-nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:16px;scrollbar-width:thin;}
+  .tab-btn{background:var(--surface);color:var(--text-muted);border:1px solid var(--border);
+    padding:9px 14px;border-radius:30px;font-size:.78rem;font-weight:700;
+    cursor:pointer;white-space:nowrap;transition:var(--trans);font-family:inherit;}
+  .tab-btn:hover{color:#fff;background:var(--surface-2);}
+  .tab-btn.active{background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;
+    border-color:var(--primary);box-shadow:0 0 12px rgba(168,85,247,.4);}
+  .tab-content{display:none;animation:fade .25s ease;}
+  .tab-content.active{display:block;}
+  @keyframes fade{from{opacity:0;transform:translateY(5px);}to{opacity:1;transform:translateY(0);}}
+  .card{background:var(--surface);border:2px solid var(--border);border-radius:var(--radius);
+    padding:22px 20px;margin-bottom:16px;box-shadow:0 8px 22px rgba(0,0,0,.3);}
+  .card h2{font-size:1.15rem;color:#fff;margin-bottom:12px;display:flex;align-items:center;
+    gap:10px;border-left:5px solid var(--primary);padding-left:12px;line-height:1.35;}
+  .card h3{font-size:.92rem;color:var(--blue);margin:16px 0 6px;display:flex;align-items:center;gap:6px;}
+  .card h3:first-of-type{margin-top:0;}
+  .card p{color:var(--text-muted);font-size:.9rem;margin-bottom:8px;}
+  .card p strong{color:#fff;}
+  .card ul{padding-left:20px;color:var(--text-muted);font-size:.88rem;line-height:1.7;margin-bottom:8px;}
+  .card li strong{color:#fff;}
+  .bloco{background:#0f182c;border:1px solid var(--border);border-left:4px solid var(--primary);
+    border-radius:10px;padding:14px 16px;margin:10px 0;}
+  .bloco.oque{border-left-color:var(--primary);}
+  .bloco.porque{border-left-color:var(--accent);}
+  .bloco.exemplo{border-left-color:var(--ok);}
+  .bloco .tag{font-size:.68rem;font-weight:900;text-transform:uppercase;letter-spacing:.5px;
+    display:block;margin-bottom:6px;}
+  .bloco.oque .tag{color:var(--primary);}
+  .bloco.porque .tag{color:var(--accent);}
+  .bloco.exemplo .tag{color:var(--ok);}
+  .bloco p,.bloco ul{font-size:.86rem;color:var(--text-muted);margin-bottom:4px;}
+  .bloco p:last-child,.bloco ul:last-child{margin-bottom:0;}
+  .bloco strong{color:#fff;}
+  .mini-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin:10px 0;}
+  .mini{background:#0f182c;border:1px solid var(--border);border-radius:8px;padding:10px 12px;}
+  .mini strong{font-size:.84rem;color:#fff;display:block;margin-bottom:2px;}
+  .mini small{font-size:.76rem;color:var(--text-muted);line-height:1.4;display:block;}
+  .callout{background:rgba(168,85,247,.1);border-left:4px solid var(--primary);
+    border-radius:8px;padding:10px 14px;font-size:.84rem;color:#f3e8ff;
+    line-height:1.6;margin:10px 0;}
+  .callout strong{color:#fff;}
+  .links-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;}
+  .link-lab{display:inline-flex;align-items:center;gap:6px;background:rgba(16,185,129,.12);
+    border:1px solid var(--ok);color:#d1fae5;padding:6px 14px;border-radius:20px;
+    font-size:.78rem;font-weight:800;text-decoration:none;transition:var(--trans);}
+  .link-lab:hover{background:rgba(16,185,129,.25);color:#fff;}
+  .footer-card{background:var(--surface);border-radius:var(--radius);padding:20px;
+    margin-top:20px;text-align:center;border:2px solid var(--border);}
+  .footer-card h4{font-size:.9rem;color:#fff;margin-bottom:8px;}
+  .footer-card p{font-size:.82rem;color:var(--text-muted);margin-bottom:12px;}
+  .footer-acoes{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+  .footer-card a{display:inline-flex;align-items:center;gap:8px;background:#0f182c;
+    border:1px solid var(--primary);padding:10px 18px;border-radius:10px;
+    color:var(--text);text-decoration:none;font-size:.84rem;font-weight:700;transition:var(--trans);}
+  .footer-card a:hover{background:#2e1065;border-color:#c084fc;}
+  .footer-card a.sec{border-color:var(--ok);}
+  .footer-card a.sec:hover{background:#0d1e1b;border-color:#34d399;}
+  @media (max-width:600px){
+    .card{padding:16px 14px;}
+    .card h2{font-size:1rem;}
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header class="header">
+    <h1>📚 Tema <span>05</span> • Produção Multimídia</h1>
+    <p>Guia rápido para consulta prática. Cada aba entrega o essencial: o que é, por que importa e um exemplo direto do mercado.</p>
+    <div class="aviso">⏱️ Leitura completa: ~12 min • Base: apostila oficial Proz • Depois, pratique nos Labs e no Desafio.</div>
+  </header>
+
+  <nav class="tabs-nav">
+    <button class="tab-btn active" data-aba="aba-plan">🎯 1. Planejamento</button>
+    <button class="tab-btn" data-aba="aba-story">📖 2. Storytelling</button>
+    <button class="tab-btn" data-aba="aba-video">🎥 3. Vídeos</button>
+    <button class="tab-btn" data-aba="aba-design">🎨 4. Design & Dados</button>
+    <button class="tab-btn" data-aba="aba-audio">🎙️ 5. Áudio & Pod</button>
+    <button class="tab-btn" data-aba="aba-anim">✨ 6. Animação</button>
+    <button class="tab-btn" data-aba="aba-acess">♿ 7. Acessibilidade</button>
+    <button class="tab-btn" data-aba="aba-metricas">📈 8. Métricas & Tendências</button>
+  </nav>
+
+  <!-- ABA 1 — PLANEJAMENTO -->
+  <div id="aba-plan" class="tab-content active">
+    <section class="card">
+      <h2>🎯 Planejamento Estratégico de Conteúdo Multimídia</h2>
+      <div class="bloco oque">
+        <span class="tag">O que é</span>
+        <p>É o processo de estruturar <strong>metas claras</strong>, <strong>identificação profunda do público-alvo (personas)</strong>, escolha dos formatos adequados (vídeo, podcast, infográfico), criação de calendário editorial e alocação de recursos antes de produzir.</p>
+      </div>
+      <div class="bloco porque">
+        <span class="tag">Por que importa</span>
+        <p>Produzir mídia sem planejamento consome tempo e orçamento em materiais caros que não chegam a ninguém ou não convertem. O plano garante coerência com os objetivos do negócio.</p>
+      </div>
+      <div class="bloco exemplo">
+        <span class="tag">Exemplo rápido</span>
+        <p>Lançamento de curso técnico: meta de 500 leads qualificados em 30 dias. Formatos: pílulas em vídeo curto (Instagram/TikTok), 1 infográfico para download em troca de e-mail e podcast com ex-alunos.</p>
+      </div>
+      <div class="links-row">
+        <a href="lab.html#lab02" class="link-lab">🧪 Lab 02 (Checklist de Produção)</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- ABA 2 — STORYTELLING -->
+  <div id="aba-story" class="tab-content">
+    <section class="card">
+      <h2>📖 Storytelling e Roteirização</h2>
+      <div class="bloco oque">
+        <span class="tag">O que é</span>
+        <p>A arte de estruturar narrativas com <strong>protagonista</strong>, <strong>antagonista/obstáculo</strong>, <strong>conflito</strong>, <strong>clímax</strong> e <strong>resolução</strong>. Segue a estrutura clássica de 3 atos (Introdução, Desenvolvimento e Conclusão).</p>
+      </div>
+      <div class="bloco porque">
+        <span class="tag">Por que importa</span>
+        <p>Pessoas esquecem dados secos, mas lembram de histórias emocionais. O storytelling cria empatia, retém a atenção do início ao fim e motiva o usuário à ação (CTA).</p>
+      </div>
+      <div class="bloco exemplo">
+        <span class="tag">Exemplo rápido</span>
+        <p><strong>Ato 1:</strong> Aluno preso em rotina sem perspectiva. <strong>Ato 2:</strong> Descobre a programação, enfrenta o medo de código e cria o primeiro projeto. <strong>Ato 3:</strong> Conquista estágio na área de tecnologia.</p>
+      </div>
+      <div class="links-row">
+        <a href="lab.html#lab01" class="link-lab">🧪 Lab 01 (Simulador de Roteiro em 3 Atos)</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- ABA 3 — VÍDEOS -->
+  <div id="aba-video" class="tab-content">
+    <section class="card">
+      <h2>🎥 Produção de Vídeos de Alta Qualidade</h2>
+      <div class="bloco oque">
+        <span class="tag">O que é</span>
+        <p>Ciclo dividido em 3 etapas rigorosas da apostila:</p>
+        <div class="mini-grid">
+          <div class="mini"><strong>📋 Pré-Produção</strong><small>Concepção, roteiro, storyboard, locação, elenco, iluminação e equipamentos.</small></div>
+          <div class="mini"><strong>🎬 Produção</strong><small>Gravação de cenas, captura de áudio limpo, enquadramento, composição e direção.</small></div>
+          <div class="mini"><strong>✂️ Pós-Produção</strong><small>Edição de clipes, ritmo, correção de cores, mixagem, efeitos visuais e renderização multiplataforma.</small></div>
+        </div>
+      </div>
+      <div class="bloco porque">
+        <span class="tag">Por que importa</span>
+        <p>O vídeo é o formato com maior taxa de retenção da web. No entanto, áudio ruim ou ritmo arrastado fazem o espectador abandonar o vídeo nos primeiros 5 segundos.</p>
+      </div>
+      <div class="bloco exemplo">
+        <span class="tag">Exemplo rápido</span>
+        <p>Um gancho visual forte nos primeiros 3 segundos, áudio captado com lapela, cortes secos nos respiros e legendas embutidas para quem assiste sem som no celular.</p>
+      </div>
+      <div class="links-row">
+        <a href="lab.html#lab02" class="link-lab">🧪 Lab 02 (Checklist de Vídeo)</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- ABA 4 — DESIGN & DADOS -->
+  <div id="aba-design" class="tab-content">
+    <section class="card">
+      <h2>🎨 Design Gráfico e Infográficos</h2>
+      <div class="bloco oque">
+        <span class="tag">O que é</span>
+        <p>Aplicação dos 4 princípios visuais fundamentais: <strong>Equilíbrio, Contraste, Alinhamento e Repetição</strong>. Transforma dados brutos complexos em gráficos e infográficos imediatamente compreensíveis.</p>
+      </div>
+      <div class="bloco porque">
+        <span class="tag">Por que importa</span>
+        <p>Infográficos têm alto poder de compartilhamento (link building natural). Elementos visuais bem diagramados diminuem o esforço cognitivo do leitor.</p>
+      </div>
+      <div class="bloco exemplo">
+        <span class="tag">Exemplo rápido</span>
+        <p>Em vez de um relatório de 20 páginas em PDF, publicar um infográfico vertical comparando a média salarial por linguagem de programação com gráficos de barras e ícones vetoriais.</p>
+      </div>
+      <div class="links-row">
+        <a href="lab.html#lab03" class="link-lab">🧪 Lab 03 (Contraste Acessível)</a>
+        <a href="lab.html#lab04" class="link-lab">🧪 Lab 04 (Infográfico Interativo)</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- ABA 5 — ÁUDIO & PODCASTS -->
+  <div id="aba-audio" class="tab-content">
+    <section class="card">
+      <h2>🎙️ Áudio e Podcasts</h2>
+      <div class="bloco oque">
+        <span class="tag">O que é</span>
+        <p>Produção sonora versátil que acompanha o usuário enquanto faz outras atividades. Envolve dicção, roteiro flexível, captura sem eco, pós-produção com remoção de ruídos e distribuição em feeds RSS/streaming.</p>
+      </div>
+      <div class="bloco porque">
+        <span class="tag">Por que importa</span>
+        <p>O podcast cria uma das relações mais íntimas e duradouras entre criador e público, gerando alto tempo de retenção médio (geralmente superior a 20 minutos por episódio).</p>
+      </div>
+      <div class="bloco exemplo">
+        <span class="tag">Exemplo rápido</span>
+        <p>Uso de <em>audio ducking</em>: a música de fundo abaixa o volume automaticamente sempre que o apresentador começa a falar, mantendo a voz cristalina e profissional.</p>
+      </div>
+      <div class="links-row">
+        <a href="lab.html#lab05" class="link-lab">🧪 Lab 05 (Mixer com Ducking)</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- ABA 6 — ANIMAÇÃO -->
+  <div id="aba-anim" class="tab-content">
+    <section class="card">
+      <h2>✨ Animações e Vídeos Explicativos</h2>
+      <div class="bloco oque">
+        <span class="tag">O que é</span>
+        <p>Uso de <strong>Motion Graphics</strong>, animações 2D/3D e técnicas de interpolação para ilustrar processos invisíveis, conceitos abstratos de tecnologia ou softwares de forma didática.</p>
+      </div>
+      <div class="bloco porque">
+        <span class="tag">Por que importa</span>
+        <p>Explicar conceitos como "computação em nuvem" ou "criptografia" com câmera física é difícil. A animação simplifica metáforas visuais em segundos.</p>
+      </div>
+      <div class="bloco exemplo">
+        <span class="tag">Exemplo rápido</span>
+        <p>Vídeo de 45 segundos onde caixas e setas animadas mostram a rota que um pacote de dados percorre do navegador até o servidor na web.</p>
+      </div>
+      <div class="links-row">
+        <a href="lab.html#lab06" class="link-lab">🧪 Lab 06 (Estúdio de Animação CSS)</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- ABA 7 — ACESSIBILIDADE -->
+  <div id="aba-acess" class="tab-content">
+    <section class="card">
+      <h2>♿ Acessibilidade e Design Inclusivo</h2>
+      <div class="bloco oque">
+        <span class="tag">O que é</span>
+        <p>Garantir que pessoas com deficiências visuais, auditivas, motoras ou cognitivas acessem qualquer mídia. Aplicação das diretrizes internacionais <strong>WCAG</strong> (Web Content Accessibility Guidelines).</p>
+      </div>
+      <div class="bloco porque">
+        <span class="tag">Por que importa</span>
+        <p>Além de ser uma obrigação ética e legal (LBI), amplia drasticamente o alcance do conteúdo e melhora o SEO (robôs de busca leem textos de acessibilidade como legendas e alt text).</p>
+      </div>
+      <div class="bloco exemplo">
+        <span class="tag">Pilares obrigatórios</span>
+        <ul>
+          <li><strong>Vídeos:</strong> legendas descritivas (para surdos) e audiodescrição (para cegos).</li>
+          <li><strong>Áudio:</strong> transcrição textual completa do episódio.</li>
+          <li><strong>Imagens:</strong> atributo ALT contextualizado e contraste de cores mínimo (4.5:1).</li>
+        </ul>
+      </div>
+      <div class="links-row">
+        <a href="lab.html#lab07" class="link-lab">🧪 Lab 07 (Auditor de Acessibilidade)</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- ABA 8 — MÉTRICAS & TENDÊNCIAS -->
+  <div id="aba-metricas" class="tab-content">
+    <section class="card">
+      <h2>📈 Métricas, Distribuição e Inovação</h2>
+      <div class="bloco oque">
+        <span class="tag">O que é</span>
+        <p>Avaliar o sucesso real por meio de <strong>CTR, taxa de retenção/conclusão de vídeo, compartilhamentos e conversões</strong>. Integrar novas tecnologias como IA generativa, Realidade Aumentada (AR) e vídeos interativos.</p>
+      </div>
+      <div class="bloco porque">
+        <span class="tag">Por que importa</span>
+        <p>Métrica de vaidade (apenas visualizações brutas) não paga as contas nem valida se a mensagem foi absorvida. Decisões estratégicas exigem análise de retenção e comportamento.</p>
+      </div>
+      <div class="bloco exemplo">
+        <span class="tag">Exemplo rápido</span>
+        <p>Um vídeo teve 10.000 visualizações, mas 80% do público saiu nos primeiros 10 segundos: diagnóstico de que o título/thumbnail atraiu, mas a introdução não sustentou a promessa.</p>
+      </div>
+      <div class="links-row">
+        <a href="lab.html#lab08" class="link-lab">🧪 Lab 08 (Calculadora de Métricas)</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- CTA FINAL -->
+  <div class="footer-card">
+    <h4>🚀 Pronto para praticar e testar?</h4>
+    <p>Você já viu os fundamentos da produção multimídia. Agora exercite nos laboratórios interativos ou encare o desafio de 20 questões.</p>
+    <div class="footer-acoes">
+      <a href="atividades.html" target="_blank">🎮 Abrir Desafio (20 Questões)</a>
+      <a href="lab.html" target="_blank" class="sec">💻 Abrir Laboratórios Práticos</a>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function ativarAba(id){
+  var btn = document.querySelector('.tab-btn[data-aba="' + id + '"]');
+  var alvo = document.getElementById(id);
+  if(!btn || !alvo) return false;
+  document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+  document.querySelectorAll('.tab-content').forEach(function(c){ c.classList.remove('active'); });
+  btn.classList.add('active');
+  alvo.classList.add('active');
+  return true;
+}
+
+function navegarAba(id, atualizarHash){
+  if(!ativarAba(id)) return;
+  if(atualizarHash && history.pushState){ history.pushState({aba:id}, '', '#' + id); }
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+document.querySelectorAll('.tab-btn').forEach(function(btn){
+  btn.addEventListener('click', function(){ navegarAba(btn.dataset.aba, true); });
+});
+
+window.addEventListener('popstate', function(e){
+  var id = (e.state && e.state.aba) || (window.location.hash ? window.location.hash.substring(1) : 'aba-plan');
+  ativarAba(id || 'aba-plan');
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+
+window.addEventListener('DOMContentLoaded', function(){
+  if(window.location.hash){
+    var id = window.location.hash.substring(1);
+    ativarAba(id);
+    if(history.replaceState){ history.replaceState({aba:id}, '', '#' + id); }
+  } else if(history.replaceState){
+    history.replaceState({aba:'aba-plan'}, '', '#' + 'aba-plan');
+  }
+});
+</script>
+</body>
+</html>
